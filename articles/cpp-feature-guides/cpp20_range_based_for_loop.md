@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_range_based_for_loop"
+title: "C++20 特性解析：cpp20_range_based_for_loop"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_range_based_for_loop","C++特性"]
+excerpt: "在范围 for 循环的初始化语句中声明临时变量，限制其作用域。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_range_based_for_loop
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_range_based_for_loop`；源文件：`cpp20_range_based_for_loop/main.cpp`。

@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_this_thread"
+title: "C++11 特性解析：cpp11_this_thread"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_this_thread","C++特性"]
+excerpt: "使用 std::this_thread 获取当前线程信息、休眠或让出执行权。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_this_thread
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_this_thread`；源文件：`cpp11_this_thread/main.cpp`。

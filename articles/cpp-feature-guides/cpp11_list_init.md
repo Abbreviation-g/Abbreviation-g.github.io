@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_list_init"
+title: "C++11 特性解析：cpp11_list_init"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_list_init","C++特性"]
+excerpt: "展示统一的花括号列表初始化及其对窄化转换的限制。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_list_init
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_list_init`；源文件：`cpp11_list_init/main.cpp`。

@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_constructor"
+title: "C++11 特性解析：cpp11_constructor"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_constructor","C++特性"]
+excerpt: "用委托构造函数复用初始化逻辑，并继承基类构造函数。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_constructor
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_constructor`；源文件：`cpp11_constructor/main.cpp`。

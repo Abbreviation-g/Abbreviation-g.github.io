@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_jthread"
+title: "C++20 特性解析：cpp20_jthread"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_jthread","C++特性"]
+excerpt: "使用 std::jthread 自动管理线程汇合，并演示协作式停止请求。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_jthread
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_jthread`；源文件：`cpp20_jthread/main.cpp`。

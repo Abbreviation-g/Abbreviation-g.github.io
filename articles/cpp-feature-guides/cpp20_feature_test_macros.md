@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_feature_test_macros"
+title: "C++20 特性解析：cpp20_feature_test_macros"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_feature_test_macros","C++特性"]
+excerpt: "检查语言及标准库 feature-test 宏，以判断编译器实现了哪些功能。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_feature_test_macros
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_feature_test_macros`；源文件：`cpp20_feature_test_macros/main.cpp`。

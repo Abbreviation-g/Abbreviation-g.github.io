@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_lambda"
+title: "C++11 特性解析：cpp11_lambda"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_lambda","C++特性"]
+excerpt: "用 lambda 表达式就地定义可捕获局部变量的匿名可调用对象。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_lambda
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_lambda`；源文件：`cpp11_lambda/main.cpp`。

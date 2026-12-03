@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp23_import"
+title: "C++23 特性解析：cpp23_import"
+date: "2026-12-03"
+category: "C++23"
+tags: ["C++23","cpp23_import","C++特性"]
+excerpt: "使用 import std; 导入标准库模块，展示 C++23 标准库模块的基本写法。"
+source: "site"
+sourceUrl: ""
+---
 # cpp23_import
 
 > C++ 标准目录：CPP23；CMake executable target：`cpp23_import`；源文件：`cpp23_import/main.cpp`。

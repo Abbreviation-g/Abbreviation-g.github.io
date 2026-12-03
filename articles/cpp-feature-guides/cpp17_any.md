@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_any"
+title: "C++17 特性解析：cpp17_any"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_any","C++特性"]
+excerpt: "用 std::any 存放任意可拷贝类型，并在读取时检查实际类型。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_any
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_any`；源文件：`cpp17_any/main.cpp`。

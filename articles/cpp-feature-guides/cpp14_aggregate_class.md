@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp14_aggregate_class"
+title: "C++14 特性解析：cpp14_aggregate_class"
+date: "2026-12-03"
+category: "C++14"
+tags: ["C++14","cpp14_aggregate_class","C++特性"]
+excerpt: "展示带有成员默认初始化的聚合类及其聚合初始化；本 target 另使用 C++20 std::format。"
+source: "site"
+sourceUrl: ""
+---
 # cpp14_aggregate_class
 
 > C++ 标准目录：CPP14；CMake executable target：`cpp14_aggregate_class`；源文件：`cpp14_aggregate_class/main.cpp`。

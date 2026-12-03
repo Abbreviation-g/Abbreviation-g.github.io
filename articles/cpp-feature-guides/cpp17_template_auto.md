@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_template_auto"
+title: "C++17 特性解析：cpp17_template_auto"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_template_auto","C++特性"]
+excerpt: "在非类型模板参数中使用 auto，让编译器推导常量参数类型。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_template_auto
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_template_auto`；源文件：`cpp17_template_auto/main.cpp`。

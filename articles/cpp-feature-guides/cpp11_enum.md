@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_enum"
+title: "C++11 特性解析：cpp11_enum"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_enum","C++特性"]
+excerpt: "使用 enum class 定义作用域受限、不会隐式转换为整数的枚举。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_enum
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_enum`；源文件：`cpp11_enum/main.cpp`。

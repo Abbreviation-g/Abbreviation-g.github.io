@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp14_variable_templates"
+title: "C++14 特性解析：cpp14_variable_templates"
+date: "2026-12-03"
+category: "C++14"
+tags: ["C++14","cpp14_variable_templates","C++特性"]
+excerpt: "用变量模板为不同类型或模板参数提供编译期常量。"
+source: "site"
+sourceUrl: ""
+---
 # cpp14_variable_templates
 
 > C++ 标准目录：CPP14；CMake executable target：`cpp14_variable_templates`；源文件：`cpp14_variable_templates/main.cpp`。

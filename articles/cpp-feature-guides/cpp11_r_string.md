@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_r_string"
+title: "C++11 特性解析：cpp11_r_string"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_r_string","C++特性"]
+excerpt: "使用原始字符串字面量，减少正则表达式、路径和多行文本中的转义。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_r_string
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_r_string`；源文件：`cpp11_r_string/main.cpp`。

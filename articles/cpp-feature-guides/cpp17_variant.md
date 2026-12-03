@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_variant"
+title: "C++17 特性解析：cpp17_variant"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_variant","C++特性"]
+excerpt: "用 std::variant 表示一组候选类型中的一个值，并进行安全访问。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_variant
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_variant`；源文件：`cpp17_variant/main.cpp`。

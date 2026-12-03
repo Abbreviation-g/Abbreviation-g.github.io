@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_friend"
+title: "C++11 特性解析：cpp11_friend"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_friend","C++特性"]
+excerpt: "展示 C++11 的友元声明简化，以及通过类型别名声明友元。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_friend
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_friend`；源文件：`cpp11_friend/main.cpp`。

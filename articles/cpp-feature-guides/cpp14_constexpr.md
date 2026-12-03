@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp14_constexpr"
+title: "C++14 特性解析：cpp14_constexpr"
+date: "2026-12-03"
+category: "C++14"
+tags: ["C++14","cpp14_constexpr","C++特性"]
+excerpt: "展示 C++14 放宽后的 constexpr 函数，例如允许局部变量、循环和分支。"
+source: "site"
+sourceUrl: ""
+---
 # cpp14_constexpr
 
 > C++ 标准目录：CPP14；CMake executable target：`cpp14_constexpr`；源文件：`cpp14_constexpr/main.cpp`。

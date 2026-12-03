@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_condition"
+title: "C++11 特性解析：cpp11_condition"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_condition","C++特性"]
+excerpt: "用条件变量在线程间等待和通知共享状态变化。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_condition
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_condition`；源文件：`cpp11_condition/main.cpp`。

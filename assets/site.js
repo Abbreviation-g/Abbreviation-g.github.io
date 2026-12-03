@@ -1,7 +1,8 @@
 (function () {
 "use strict";
 const repository = "Abbreviation-g/Abbreviation-g.github.io";
-const fileApi = "https://api.github.com/repos/" + repository + "/contents/posts.json";
+const apiRoot = "https://api.github.com/repos/" + repository;
+const rawRoot = "https://raw.githubusercontent.com/" + repository + "/";
 const one = function (selector) { return document.querySelector(selector); };
 let posts = [], category = "全部", query = "", editing = null, activePost = null, token = "", toastTimer;
 
@@ -13,9 +14,48 @@ function dateLabel(value) {
   return parts.length === 3 ? parts[0] + " 年 " + Number(parts[1]) + " 月 " + Number(parts[2]) + " 日" : esc(value || "");
 }
 function normalize(post) {
-  return { id:String(post.id || ""), title:String(post.title || ""), date:String(post.date || ""), category:String(post.category || "随笔"),
-    tags:Array.isArray(post.tags) ? post.tags.map(String) : [], excerpt:String(post.excerpt || ""), content:String(post.content || ""),
-    source:String(post.source || "site"), sourceUrl:String(post.sourceUrl || "") };
+  return { id:String(post.id || post.path || ""), path:String(post.path || ""), title:String(post.title || ""),
+    date:String(post.date || ""), category:String(post.category || "随笔"),
+    tags:Array.isArray(post.tags) ? post.tags.map(String) : [], excerpt:String(post.excerpt || ""),
+    content:String(post.content || ""), source:String(post.source || "site"), sourceUrl:String(post.sourceUrl || "") };
+}
+function parseValue(value) {
+  const raw = value.trim();
+  if (!raw) return "";
+  try { return JSON.parse(raw); } catch (error) { return raw; }
+}
+function parseArticle(path, source) {
+  const cleanSource = String(source || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const match = cleanSource.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+  const meta = {};
+  let body = cleanSource;
+  if (match) {
+    match[1].split("\n").forEach(function (line) {
+      const split = line.indexOf(":");
+      if (split <= 0) return;
+      meta[line.slice(0, split).trim()] = parseValue(line.slice(split + 1));
+    });
+    body = cleanSource.slice(match[0].length);
+  }
+  const filename = path.split("/").pop().replace(/\.md$/i, "");
+  const heading = body.match(/^#\s+(.+)$/m);
+  const standard = filename.match(/^cpp(11|14|17|20|23)_/i);
+  const inferredCategory = standard ? "C++" + standard[1] : (path.indexOf("articles/csdn/") === 0 ? "CSDN" : "随笔");
+  return normalize({ id:meta.id || path, path:path, title:meta.title || (heading ? heading[1] : filename),
+    date:meta.date || "", category:meta.category || inferredCategory, tags:meta.tags || [],
+    excerpt:meta.excerpt || "", content:body.trim(), source:meta.source || "site", sourceUrl:meta.sourceUrl || "" });
+}
+function frontMatter(post) {
+  return ["---",
+    "id: " + JSON.stringify(post.id),
+    "title: " + JSON.stringify(post.title),
+    "date: " + JSON.stringify(post.date),
+    "category: " + JSON.stringify(post.category),
+    "tags: " + JSON.stringify(post.tags),
+    "excerpt: " + JSON.stringify(post.excerpt),
+    "source: " + JSON.stringify(post.source),
+    "sourceUrl: " + JSON.stringify(post.sourceUrl),
+    "---", "", post.content.trim(), ""].join("\n");
 }
 function render() {
   const cats = ["全部"].concat(Array.from(new Set(posts.map(function (post) { return post.category; }))).sort());
@@ -37,7 +77,7 @@ function render() {
   const q = query.trim().toLowerCase();
   const list = posts.filter(function (post) {
     const categoryOk = category === "全部" || post.category === category;
-    const text = [post.title,post.excerpt,post.category,post.tags.join(" ")].join(" ").toLowerCase();
+    const text = [post.title,post.excerpt,post.category,post.tags.join(" "),post.content].join(" ").toLowerCase();
     return categoryOk && (!q || text.includes(q));
   }).sort(function (a,b) { return b.date.localeCompare(a.date); });
   one("#postList").innerHTML = list.map(function (post) {
@@ -53,7 +93,7 @@ function render() {
 }
 function inlineMarkdown(source) {
   let value = esc(source);
-  value = value.replace(/`([^`]+)`/g, "<code>$1</code>");
+  value = value.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
   value = value.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   value = value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   value = value.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -67,7 +107,7 @@ function renderMarkdown(source) {
     if (paragraph.length) { html += "<p>" + inlineMarkdown(paragraph.join(" ")) + "</p>"; paragraph = []; }
   }
   lines.forEach(function (line) {
-    if (/^\s*`{3}/.test(line)) {
+    if (/^\s*\x60{3}/.test(line)) {
       flushParagraph(); closeList();
       if (code) { html += "<pre><code>" + esc(codeLines.join("\n")) + "</code></pre>"; codeLines = []; code = false; }
       else code = true;
@@ -97,9 +137,9 @@ function renderMarkdown(source) {
 }
 function openReader(post) {
   activePost = post;
-  const source = post.sourceUrl ? '<a class="button outline" href="' + esc(post.sourceUrl) + '" target="_blank" rel="noopener noreferrer">阅读 CSDN 原文 ↗</a>' : "";
-  const body = post.content.trim() ? '<div class="reader-body">' + renderMarkdown(post.content) + "</div>" : '<div class="reader-note">本站已导入标题、摘要和日期。原始正文保留在 CSDN；你可以编辑这篇文章并补充 Markdown 正文。</div>';
-  one("#readerContent").innerHTML = '<div class="reader-meta"><span class="reader-category">' + esc(post.category) + "</span><span>" + dateLabel(post.date) + '</span></div><h2 id="readerTitle">' + esc(post.title) + "</h2>" + (post.excerpt ? '<div class="reader-excerpt">' + esc(post.excerpt) + "</div>" : "") + body + '<div class="reader-actions">' + source + '<button class="button outline" id="editCurrent" type="button">编辑这篇文章</button></div>';
+  const source = post.sourceUrl ? '<a class="button outline" href="' + esc(post.sourceUrl) + '" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>' : "";
+  const body = post.content.trim() ? '<div class="reader-body">' + renderMarkdown(post.content) + "</div>" : '<div class="reader-note">这篇文章还没有正文，可以使用“编辑这篇文章”补充 Markdown 内容。</div>';
+  one("#readerContent").innerHTML = '<div class="reader-meta"><span class="reader-category">' + esc(post.category) + "</span><span>" + dateLabel(post.date) + '</span></div><h2 id="readerTitle">' + esc(post.title) + "</h2>" + (post.excerpt && !post.content.includes(post.excerpt) ? '<div class="reader-excerpt">' + esc(post.excerpt) + "</div>" : "") + body + '<div class="reader-actions">' + source + '<button class="button outline" id="editCurrent" type="button">编辑这篇文章</button></div>';
   one("#readerModal").hidden = false;
   history.replaceState(null,"","#" + encodeURIComponent(post.id));
   one("#editCurrent").addEventListener("click",function () { closeReader(false); openEditor(post); });
@@ -124,18 +164,26 @@ function openEditor(post) {
   one("#postTags").value = post ? post.tags.join(", ") : "";
   one("#postExcerpt").value = post ? post.excerpt : "";
   one("#postContent").value = post ? post.content : "";
-  message(post && post.source === "csdn" && !post.content ? "这篇 CSDN 文章目前只有摘要；填写正文后会一同保存。" : "", "");
+  message(post && post.source === "csdn" ? "保存后会更新 articles/csdn 下的 Markdown 文件。" : "", "");
   one("#editorModal").hidden = false;
   if (token) one("#postTitle").focus(); else one("#githubToken").focus();
+}
+function apiHeaders() {
+  const headers = {"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  if (token) headers.Authorization = "Bearer " + token;
+  return headers;
+}
+function contentsUrl(path) {
+  return apiRoot + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
 }
 async function connect() {
   const value = one("#githubToken").value.trim();
   if (!value) { message("请先粘贴 Fine-grained token。","error"); one("#githubToken").focus(); return; }
   one("#connectButton").disabled = true; message("正在验证仓库访问权限…","");
   try {
-    const response = await fetch(fileApi + "?ref=main", {headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + value,"X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
+    const response = await fetch(apiRoot + "/contents/articles?ref=main", {headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + value,"X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
     if (!response.ok) throw new Error("permission");
-    await response.json(); token = value; one("#githubToken").value = ""; setConnected(true); message("连接成功。现在可以创建或修改文章。","success");
+    token = value; one("#githubToken").value = ""; setConnected(true); message("连接成功。新文章将保存为 articles 下的 Markdown 文件。","success");
   } catch (error) { message("连接失败。请确认 token 授予本仓库 Contents 读写权限。","error"); }
   finally { one("#connectButton").disabled = false; }
 }
@@ -144,35 +192,71 @@ function encode64(value) {
   for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
   return btoa(binary);
 }
-function decode64(value) {
-  const binary = atob(String(value).replaceAll(String.fromCharCode(10),"")); const bytes = new Uint8Array(binary.length);
-  for (let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
+function slugify(value) {
+  return String(value || "article").normalize("NFKC").trim().toLowerCase()
+    .replace(/[\/\\]+/g, "-").replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0,80) || "article";
 }
 async function save(event) {
   event.preventDefault();
   if (!token) { message("先连接 GitHub，再保存文章。","error"); one("#githubToken").focus(); return; }
   const title = one("#postTitle").value.trim(), cat = one("#postCategory").value.trim();
   if (!title || !cat) { message("请填写文章标题和分类。","error"); return; }
-  const id = editing ? editing.id : "post-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
-  const post = normalize({id:id,title:title,date:one("#postDate").value || new Date().toISOString().slice(0,10),category:cat,
-    tags:one("#postTags").value.split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean),excerpt:one("#postExcerpt").value.trim(),
-    content:one("#postContent").value,source:editing ? editing.source : "site",sourceUrl:editing ? editing.sourceUrl : ""});
-  one("#savePostButton").disabled = true; message("正在提交文章到 GitHub…","");
+  const date = one("#postDate").value || new Date().toISOString().slice(0,10);
+  const filePath = editing && editing.path ? editing.path : "articles/" + date + "-" + slugify(title) + "-" + Math.random().toString(36).slice(2,7) + ".md";
+  const post = normalize({id:editing ? editing.id : filePath, path:filePath, title:title, date:date, category:cat,
+    tags:one("#postTags").value.split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean),
+    excerpt:one("#postExcerpt").value.trim(), content:one("#postContent").value,
+    source:editing ? editing.source : "site", sourceUrl:editing ? editing.sourceUrl : ""});
+  one("#savePostButton").disabled = true; message("正在提交 Markdown 到 GitHub…","");
   try {
-    const read = await fetch(fileApi + "?ref=main",{headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + token,"X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
-    if (!read.ok) throw new Error("read");
-    const file = await read.json(), data = JSON.parse(decode64(file.content));
-    const latest = Array.isArray(data.posts) ? data.posts.map(normalize) : [];
-    const index = latest.findIndex(function (item) { return item.id === id; });
-    if (index >= 0) latest[index] = post; else latest.unshift(post);
-    latest.sort(function (a,b) { return b.date.localeCompare(a.date); });
-    data.updatedAt = new Date().toISOString(); data.posts = latest;
-    const write = await fetch(fileApi,{method:"PUT",headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + token,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:JSON.stringify({message:(index>=0?"更新博客：":"新增博客：")+title,content:encode64(JSON.stringify(data,null,2)+"\n"),sha:file.sha,branch:"main"})});
-    if (!write.ok) throw new Error("write");
-    await write.json(); posts = latest; category = "全部"; query = ""; one("#searchInput").value = ""; render(); one("#editorModal").hidden = true;
-    showToast("文章已写入 GitHub。Pages 部署后，其他访客也会看到更新。");
-  } catch (error) { message("保存失败。请检查仓库权限和网络；若 posts.json 刚有改动，请刷新后重新编辑。","error"); one("#savePostButton").disabled = false; }
+    const url = contentsUrl(filePath);
+    let sha = "";
+    if (editing) {
+      const read = await fetch(url + "?ref=main", {headers:apiHeaders(),cache:"no-store"});
+      if (!read.ok) throw new Error("read");
+      sha = (await read.json()).sha || "";
+    }
+    const payload = {message:(editing ? "更新博客：" : "新增博客：") + title, content:encode64(frontMatter(post)), branch:"main"};
+    if (sha) payload.sha = sha;
+    const write = await fetch(url, {method:"PUT",headers:Object.assign(apiHeaders(),{"Content-Type":"application/json"}),body:JSON.stringify(payload)});
+    if (!write.ok) {
+      if (write.status === 409 || write.status === 422) throw new Error("conflict");
+      throw new Error("write");
+    }
+    await write.json();
+    const index = posts.findIndex(function (item) { return item.path === filePath; });
+    if (index >= 0) posts[index] = post; else posts.unshift(post);
+    posts.sort(function (a,b) { return b.date.localeCompare(a.date); });
+    category = "全部"; query = ""; one("#searchInput").value = ""; render(); one("#editorModal").hidden = true;
+    showToast("Markdown 已写入 articles/。Pages 部署后即可看到更新。");
+  } catch (error) {
+    message(error.message === "conflict" ? "保存冲突：同名文件已存在或远端内容已变化，请刷新后重试。" : "保存失败。请检查仓库权限和网络后重试。","error");
+    one("#savePostButton").disabled = false;
+  }
+}
+async function loadArticles() {
+  const response = await fetch(apiRoot + "/git/trees/main?recursive=1", {headers:apiHeaders(),cache:"no-store"});
+  if (!response.ok) throw new Error("tree");
+  const tree = await response.json();
+  if (tree.truncated) throw new Error("truncated");
+  const files = (tree.tree || []).filter(function (entry) { return entry.type === "blob" && /^articles\/.*\.md$/i.test(entry.path); });
+  let next = 0;
+  const loaded = new Array(files.length), failures = [];
+  async function worker() {
+    while (next < files.length) {
+      const index = next++, entry = files[index];
+      try {
+        const path = entry.path.split("/").map(encodeURIComponent).join("/");
+        const response = await fetch(rawRoot + (tree.sha || "main") + "/" + path);
+        if (!response.ok) throw new Error("raw");
+        loaded[index] = parseArticle(entry.path, await response.text());
+      } catch (error) { failures.push(entry.path); }
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(8,files.length)},worker));
+  posts = loaded.filter(Boolean).sort(function (a,b) { return b.date.localeCompare(a.date); });
+  render();
+  if (failures.length) showToast(failures.length + " 篇 Markdown 暂时无法读取，请刷新重试。");
 }
 function showToast(text) {
   const node = one("#toast"); node.textContent = text; node.hidden = false; clearTimeout(toastTimer);
@@ -196,9 +280,8 @@ function setup() {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); one("#searchInput").focus(); }
     if (event.key === "Escape") { if (!one("#readerModal").hidden) closeReader(); if (!one("#editorModal").hidden) closeEditor(); }
   });
-  fetch("posts.json",{cache:"no-store"}).then(function (r) { if (!r.ok) throw new Error("data"); return r.json(); })
-    .then(function (data) { posts = Array.isArray(data.posts) ? data.posts.map(normalize) : []; render(); })
-    .catch(function () { posts = []; render(); showToast("文章列表暂时无法加载，请稍后刷新。"); });
+  one("#postsSummary").textContent = "正在扫描 articles/ 下的 Markdown…";
+  loadArticles().catch(function () { posts = []; render(); showToast("文章列表暂时无法加载，请稍后刷新。"); });
 }
 setup();
 })();

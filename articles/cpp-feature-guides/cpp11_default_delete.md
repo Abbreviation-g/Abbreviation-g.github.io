@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_default_delete"
+title: "C++11 特性解析：cpp11_default_delete"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_default_delete","C++特性"]
+excerpt: "用 = default 请求默认实现、用 = delete 明确禁用函数。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_default_delete
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_default_delete`；源文件：`cpp11_default_delete/main.cpp`。

@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_custom_literal"
+title: "C++11 特性解析：cpp11_custom_literal"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_custom_literal","C++特性"]
+excerpt: "定义用户自定义字面量后缀，为数值或字符串字面量增加领域含义。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_custom_literal
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_custom_literal`；源文件：`cpp11_custom_literal/main.cpp`。

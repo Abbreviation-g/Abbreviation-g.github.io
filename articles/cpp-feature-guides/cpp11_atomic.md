@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_atomic"
+title: "C++11 特性解析：cpp11_atomic"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_atomic","C++特性"]
+excerpt: "使用原子类型执行线程间安全的读写和原子操作。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_atomic
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_atomic`；源文件：`cpp11_atomic/main.cpp`。

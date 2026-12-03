@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_weak_ptr"
+title: "C++11 特性解析：cpp11_weak_ptr"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_weak_ptr","C++特性"]
+excerpt: "用 std::weak_ptr 观察共享对象而不延长其生命周期，避免循环引用。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_weak_ptr
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_weak_ptr`；源文件：`cpp11_weak_ptr/main.cpp`。

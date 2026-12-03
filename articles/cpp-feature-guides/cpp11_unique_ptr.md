@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_unique_ptr"
+title: "C++11 特性解析：cpp11_unique_ptr"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_unique_ptr","C++特性"]
+excerpt: "用 std::unique_ptr 表达独占所有权，并通过移动转移资源。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_unique_ptr
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_unique_ptr`；源文件：`cpp11_unique_ptr/main.cpp`。

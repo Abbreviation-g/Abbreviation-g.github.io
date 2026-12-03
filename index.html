@@ -40,7 +40,7 @@
 <section class="side-card author"><div class="avatar">A</div><small>ABOUT THE AUTHOR</small><h2>开发者联盟league</h2><p>Java、C/C++、开发工具与 Linux。持续记录真实项目里的配置、构建和排错过程。</p><div class="side-links"><a href="https://github.com/Abbreviation-g" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://blog.csdn.net/ASDQWE09876?type=blog" target="_blank" rel="noopener noreferrer">CSDN ↗</a></div></section>
 <section class="side-card"><div class="side-heading"><h3>文章分类</h3><small>02</small></div><ul id="categoryStats"></ul></section>
 <section class="side-card"><div class="side-heading"><h3>常写主题</h3><small>03</small></div><div class="topics"><span>C++</span><span>Java</span><span>CMake</span><span>VS Code</span><span>Linux</span><span>Python</span><span>Git</span><span>工具链</span></div></section>
-<section class="side-card note"><small>HOW TO READ</small><p>近期文章已收录标题、摘要和原文链接。原始正文继续保留在 CSDN。</p></section>
+<section class="side-card note"><small>HOW TO READ</small><p>文章和分类以 articles/ 下的 Markdown 文件为准；CSDN 原文链接保留在对应文章中。</p></section>
 </aside>
 </div>
 <section id="projects" class="projects">
@@ -58,7 +58,7 @@
 <section class="modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden><div class="backdrop" data-close-reader></div><article class="panel reader"><button class="close" type="button" aria-label="关闭文章" data-close-reader>×</button><div id="readerContent"></div></article></section>
 <section class="modal" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
 <div class="backdrop" data-close-editor></div><div class="panel editor"><button class="close" type="button" aria-label="关闭编辑器" data-close-editor>×</button>
-<div class="editor-heading"><p class="kicker">GITHUB PAGES EDITOR</p><h2 id="editorTitle">写一篇技术笔记</h2><p>Markdown 正文保存在本仓库的 <code>posts.json</code>，提交后由 GitHub Pages 发布。</p></div>
+<div class="editor-heading"><p class="kicker">GITHUB PAGES EDITOR</p><h2 id="editorTitle">写一篇技术笔记</h2><p>Markdown 正文保存在本仓库 <code>articles/</code> 目录，提交后由 GitHub Pages 发布。</p></div>
 <div class="token-box"><div><b id="connectionLabel">连接 GitHub 仓库</b><p id="tokenHelp">输入仅授予此仓库 Contents 读写权限的 Fine-grained token。令牌只保存在当前页面内存。</p></div><div class="token-controls"><input id="githubToken" type="password" autocomplete="new-password" placeholder="github_pat_…" aria-label="GitHub Fine-grained token"><button id="connectButton" class="button outline small" type="button">验证连接</button><button id="disconnectButton" class="text-button" type="button" hidden>断开</button></div></div>
 <form id="postForm">
 <div class="form-row"><label>文章标题<input id="postTitle" maxlength="120" required placeholder="例如：使用 CMake 构建静态库"></label><label>发布日期<input id="postDate" type="date" required></label></div>

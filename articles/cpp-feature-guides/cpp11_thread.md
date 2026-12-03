@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_thread"
+title: "C++11 特性解析：cpp11_thread"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_thread","C++特性"]
+excerpt: "创建和管理 std::thread，并演示线程启动与汇合。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_thread
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_thread`；源文件：`cpp11_thread/main.cpp`。

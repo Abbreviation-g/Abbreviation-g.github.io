@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_using"
+title: "C++11 特性解析：cpp11_using"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_using","C++特性"]
+excerpt: "展示类型别名、别名模板，以及用 using 引入基类重载。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_using
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_using`；源文件：`cpp11_using/main.cpp`。

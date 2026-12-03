@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_mutex"
+title: "C++11 特性解析：cpp11_mutex"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_mutex","C++特性"]
+excerpt: "用互斥锁保护共享数据，并演示锁的基本用法。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_mutex
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_mutex`；源文件：`cpp11_mutex/main.cpp`。

@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_convert"
+title: "C++11 特性解析：cpp11_convert"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_convert","C++特性"]
+excerpt: "使用标准库函数在数值与字符串之间转换。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_convert
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_convert`；源文件：`cpp11_convert/main.cpp`。

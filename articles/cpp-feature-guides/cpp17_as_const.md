@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_as_const"
+title: "C++17 特性解析：cpp17_as_const"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_as_const","C++特性"]
+excerpt: "用 std::as_const 将左值转换为 const 引用，便于选择只读重载。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_as_const
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_as_const`；源文件：`cpp17_as_const/main.cpp`。

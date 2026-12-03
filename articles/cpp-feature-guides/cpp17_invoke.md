@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_invoke"
+title: "C++17 特性解析：cpp17_invoke"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_invoke","C++特性"]
+excerpt: "用统一的 std::invoke 调用函数、函数对象、成员函数或成员指针。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_invoke
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_invoke`；源文件：`cpp17_invoke/main.cpp`。

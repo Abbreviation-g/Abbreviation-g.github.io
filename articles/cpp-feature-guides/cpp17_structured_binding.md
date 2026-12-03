@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_structured_binding"
+title: "C++17 特性解析：cpp17_structured_binding"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_structured_binding","C++特性"]
+excerpt: "将数组、pair、tuple 或聚合对象拆分绑定到多个具名变量。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_structured_binding
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_structured_binding`；源文件：`cpp17_structured_binding/main.cpp`。

@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_move_forward"
+title: "C++11 特性解析：cpp11_move_forward"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_move_forward","C++特性"]
+excerpt: "用 std::move 转换为右值引用、用 std::forward 保留转发引用的值类别。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_move_forward
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_move_forward`；源文件：`cpp11_move_forward/main.cpp`。

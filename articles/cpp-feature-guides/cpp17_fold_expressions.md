@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_fold_expressions"
+title: "C++17 特性解析：cpp17_fold_expressions"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_fold_expressions","C++特性"]
+excerpt: "用折叠表达式将参数包按运算符展开，简化变参模板计算。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_fold_expressions
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_fold_expressions`；源文件：`cpp17_fold_expressions/main.cpp`。

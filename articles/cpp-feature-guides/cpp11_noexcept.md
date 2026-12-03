@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_noexcept"
+title: "C++11 特性解析：cpp11_noexcept"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_noexcept","C++特性"]
+excerpt: "用 noexcept 声明函数不抛异常，并查询表达式是否可能抛出。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_noexcept
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_noexcept`；源文件：`cpp11_noexcept/main.cpp`。

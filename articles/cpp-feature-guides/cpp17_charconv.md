@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_charconv"
+title: "C++17 特性解析：cpp17_charconv"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_charconv","C++特性"]
+excerpt: "使用 std::to_chars / std::from_chars 进行低开销、区域设置无关的数字转换。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_charconv
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_charconv`；源文件：`cpp17_charconv/main.cpp`。

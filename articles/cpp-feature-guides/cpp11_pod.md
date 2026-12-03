@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_pod"
+title: "C++11 特性解析：cpp11_pod"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_pod","C++特性"]
+excerpt: "介绍 POD 相关概念，以及平凡类型和标准布局类型的区别。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_pod
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_pod`；源文件：`cpp11_pod/main.cpp`。

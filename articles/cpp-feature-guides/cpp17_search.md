@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_search"
+title: "C++17 特性解析：cpp17_search"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_search","C++特性"]
+excerpt: "将搜索算法作为搜索器传给 std::search，演示默认、Boyer–Moore 等搜索方式。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_search
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_search`；源文件：`cpp17_search/main.cpp`。

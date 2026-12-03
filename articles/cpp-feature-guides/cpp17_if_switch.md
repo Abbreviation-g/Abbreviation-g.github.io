@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_if_switch"
+title: "C++17 特性解析：cpp17_if_switch"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_if_switch","C++特性"]
+excerpt: "在 if 和 switch 条件前声明初始化变量，缩小变量作用域。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_if_switch
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_if_switch`；源文件：`cpp17_if_switch/main.cpp`。

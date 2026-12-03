@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_numbers"
+title: "C++20 特性解析：cpp20_numbers"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_numbers","C++特性"]
+excerpt: "使用 <numbers> 中的标准数学常量，例如圆周率和自然对数底。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_numbers
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_numbers`；源文件：`cpp20_numbers/main.cpp`。

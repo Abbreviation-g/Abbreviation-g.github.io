@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_apply"
+title: "C++17 特性解析：cpp17_apply"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_apply","C++特性"]
+excerpt: "用 std::apply 将 tuple 元素展开为函数参数，并演示 tuple 构造辅助函数。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_apply
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_apply`；源文件：`cpp17_apply/main.cpp`。

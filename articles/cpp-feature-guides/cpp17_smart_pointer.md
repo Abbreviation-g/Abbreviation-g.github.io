@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_smart_pointer"
+title: "C++17 特性解析：cpp17_smart_pointer"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_smart_pointer","C++特性"]
+excerpt: "演示智能指针数组特化等增强，例如 shared_ptr<T[]> 的索引和自动释放。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_smart_pointer
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_smart_pointer`；源文件：`cpp17_smart_pointer/main.cpp`。

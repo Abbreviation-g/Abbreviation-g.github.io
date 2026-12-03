@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_ranges"
+title: "C++20 特性解析：cpp20_ranges"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_ranges","C++特性"]
+excerpt: "结合 concepts 和 ranges，以约束、视图和管道组合范围算法。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_ranges
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_ranges`；源文件：`cpp20_ranges/main.cpp`。

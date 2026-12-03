@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_static_assert"
+title: "C++11 特性解析：cpp11_static_assert"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_static_assert","C++特性"]
+excerpt: "用 static_assert 在编译期检查类型、常量或模板约束。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_static_assert
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_static_assert`；源文件：`cpp11_static_assert/main.cpp`。

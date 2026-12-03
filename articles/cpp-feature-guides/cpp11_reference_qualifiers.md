@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_reference_qualifiers"
+title: "C++11 特性解析：cpp11_reference_qualifiers"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_reference_qualifiers","C++特性"]
+excerpt: "使用成员函数引用限定符区分左值与右值对象调用；示例让左值返回内部引用，让临时对象返回字符串值，从而避免悬空引用。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_reference_qualifiers
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_reference_qualifiers`；源文件：`cpp11_reference_qualifiers/main.cpp`。

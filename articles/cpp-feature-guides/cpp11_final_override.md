@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_final_override"
+title: "C++11 特性解析：cpp11_final_override"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_final_override","C++特性"]
+excerpt: "用 override 校验虚函数覆写，用 final 禁止继续覆写或派生。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_final_override
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_final_override`；源文件：`cpp11_final_override/main.cpp`。

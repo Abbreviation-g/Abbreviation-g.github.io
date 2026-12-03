@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_consteval"
+title: "C++20 特性解析：cpp20_consteval"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_consteval","C++特性"]
+excerpt: "用 consteval 声明立即函数，要求调用在编译期完成求值。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_consteval
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_consteval`；源文件：`cpp20_consteval/main.cpp`。

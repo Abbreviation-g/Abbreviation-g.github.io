@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_format"
+title: "C++20 特性解析：cpp20_format"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_format","C++特性"]
+excerpt: "使用 std::format 按格式字符串生成类型安全的文本。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_format
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_format`；源文件：`cpp20_format/main.cpp`。

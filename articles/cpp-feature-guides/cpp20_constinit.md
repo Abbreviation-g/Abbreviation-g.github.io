@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_constinit"
+title: "C++20 特性解析：cpp20_constinit"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_constinit","C++特性"]
+excerpt: "用 constinit 要求静态或线程存储期变量进行常量初始化。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_constinit
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_constinit`；源文件：`cpp20_constinit/main.cpp`。

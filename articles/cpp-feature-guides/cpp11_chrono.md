@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp11_chrono"
+title: "C++11 特性解析：cpp11_chrono"
+date: "2026-12-03"
+category: "C++11"
+tags: ["C++11","cpp11_chrono","C++特性"]
+excerpt: "使用 std::chrono 表示时钟、时间点和时间间隔。"
+source: "site"
+sourceUrl: ""
+---
 # cpp11_chrono
 
 > C++ 标准目录：CPP11；CMake executable target：`cpp11_chrono`；源文件：`cpp11_chrono/main.cpp`。

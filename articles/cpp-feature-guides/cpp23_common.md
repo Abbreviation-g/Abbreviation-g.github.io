@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp23_common"
+title: "C++23 特性解析：cpp23_common"
+date: "2026-12-03"
+category: "C++23"
+tags: ["C++23","cpp23_common","C++特性"]
+excerpt: "观察构造、拷贝/移动构造、赋值和析构的调用顺序；这是放在 C++23 工程中的对象语义演示，不是 C++23 新增语法。"
+source: "site"
+sourceUrl: ""
+---
 # cpp23_common
 
 > C++ 标准目录：CPP23；CMake executable target：`cpp23_common`；源文件：`cpp23_common/main.cpp`。

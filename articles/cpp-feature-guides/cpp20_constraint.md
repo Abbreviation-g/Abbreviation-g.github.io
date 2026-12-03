@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp20_constraint"
+title: "C++20 特性解析：cpp20_constraint"
+date: "2026-12-03"
+category: "C++20"
+tags: ["C++20","cpp20_constraint","C++特性"]
+excerpt: "用 requires 子句和 requires-expression 将模板参数的类型要求写进声明，使无效调用在约束检查阶段被排除。"
+source: "site"
+sourceUrl: ""
+---
 # cpp20_constraint
 
 > C++ 标准目录：CPP20；CMake executable target：`cpp20_constraint`；源文件：`cpp20_constraint/main.cpp`、`cpp20_constraint/my_concept.cpp`。

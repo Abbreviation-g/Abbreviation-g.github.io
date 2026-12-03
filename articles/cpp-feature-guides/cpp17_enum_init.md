@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_enum_init"
+title: "C++17 特性解析：cpp17_enum_init"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_enum_init","C++特性"]
+excerpt: "使用直接列表初始化创建作用域枚举值，并检查底层类型转换。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_enum_init
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_enum_init`；源文件：`cpp17_enum_init/main.cpp`。

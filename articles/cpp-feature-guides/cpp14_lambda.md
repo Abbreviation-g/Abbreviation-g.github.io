@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp14_lambda"
+title: "C++14 特性解析：cpp14_lambda"
+date: "2026-12-03"
+category: "C++14"
+tags: ["C++14","cpp14_lambda","C++特性"]
+excerpt: "使用泛型 lambda 参数和初始化捕获，编写可复用的闭包。"
+source: "site"
+sourceUrl: ""
+---
 # cpp14_lambda
 
 > C++ 标准目录：CPP14；CMake executable target：`cpp14_lambda`；源文件：`cpp14_lambda/main.cpp`。

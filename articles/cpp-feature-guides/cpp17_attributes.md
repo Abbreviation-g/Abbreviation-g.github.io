@@ -1,3 +1,13 @@
+---
+id: "cpp-feature-cpp17_attributes"
+title: "C++17 特性解析：cpp17_attributes"
+date: "2026-12-03"
+category: "C++17"
+tags: ["C++17","cpp17_attributes","C++特性"]
+excerpt: "使用 [[nodiscard]]、[[maybe_unused]]、[[fallthrough]] 等标准属性提示编译器。"
+source: "site"
+sourceUrl: ""
+---
 # cpp17_attributes
 
 > C++ 标准目录：CPP17；CMake executable target：`cpp17_attributes`；源文件：`cpp17_attributes/main.cpp`。
