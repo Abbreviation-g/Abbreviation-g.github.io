@@ -19,6 +19,24 @@ auto start = std::chrono::steady_clock::now();
     }
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 在 sort、for_each、reduce 等算法中传 std::execution::par 等执行策略，确保回调无数据竞争且允许算法重排执行；小数据或高开销任务未必更快，并行后端支持依实现和工具链。
+
+**练习步骤：** 先运行本 target 的关键代码，观察输出或状态；再把示例输入、类型或数据结构替换为自己的场景，并按上文说明检查生命周期、错误状态和边界值。
+
+**编译和运行：** 在工程根目录执行以下命令，单独构建并运行此 target：
+
+```powershell
+cmake --preset mingw
+cmake --build --preset mingwbuild --target cpp17_parallel_algorithms
+.\build\mingw\bin\cpp17_parallel_algorithms.exe
+```
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp17_parallel_algorithms/main.cpp 第 34 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp17/cpp17_parallel_algorithms/main.cpp#L34)。
 
 ---

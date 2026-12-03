@@ -16,6 +16,30 @@ void test() {
     }
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 构造类模板对象时省略可由构造参数推导的模板实参，例如 std::pair p{1, std::string{"x"}}；当推导结果不符合接口意图时补写显式推导指引或模板参数。
+
+**练习步骤：** 先运行本 target 的关键代码，观察输出或状态；再把示例输入、类型或数据结构替换为自己的场景，并按上文说明检查生命周期、错误状态和边界值。
+
+**编译和运行：** 在工程根目录执行以下命令，单独构建并运行此 target：
+
+```powershell
+cmake --preset mingw
+cmake --build --preset mingwbuild --target cpp17_ctad
+.\build\mingw\bin\cpp17_ctad.exe
+```
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：资料指出 CTAD 一般由构造函数参数推导类型；复杂映射或推导不出来时可提供 deduction guide。
+
+**原始参考：** [原始教程](https://subingwen.cn/cpp/ctad/)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp17_ctad/main.cpp 第 24 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp17/cpp17_ctad/main.cpp#L24)。
 
 ---

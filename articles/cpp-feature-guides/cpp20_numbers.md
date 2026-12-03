@@ -17,6 +17,30 @@ void test_numbers() {
         std::cout << "ln2: " << std::numbers::ln2 << "," << std::numbers::ln2_v<float> << std::endl; // ln2: 0.693147,0.693147
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 包含 <numbers> 使用 std::numbers::pi、e 等常量，需要 float 或 long double 时选择对应的 _v<T> 变量模板；默认未带类型后缀的常量为 double。
+
+**练习步骤：** 先运行本 target 的关键代码，观察输出或状态；再把示例输入、类型或数据结构替换为自己的场景，并按上文说明检查生命周期、错误状态和边界值。
+
+**编译和运行：** 在工程根目录执行以下命令，单独构建并运行此 target：
+
+```powershell
+cmake --preset mingw
+cmake --build --preset mingwbuild --target cpp20_numbers
+.\build\mingw\bin\cpp20_numbers.exe
+```
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：包含 <numbers> 使用 std::numbers::pi、e 等常量，需要 float 或 long double 时选择对应的 _v<T> 变量模板；默认未带类型后缀的常量为 double。
+
+**原始参考：** [CSDN 参考文章](https://blog.csdn.net/fengbingchun/article/details/142897339)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp20_numbers/main.cpp 第 36 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp20/cpp20_numbers/main.cpp#L36)。
 
 ---

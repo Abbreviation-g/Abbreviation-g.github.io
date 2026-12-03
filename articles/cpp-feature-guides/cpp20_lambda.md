@@ -19,6 +19,30 @@
             std::cout << "x: " << x << std::endl;
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 用 [=, this] 明确按值捕获其他变量但借用当前对象，用 [=, *this] 把当前对象复制进闭包；保存闭包到异步任务时评估原对象生命周期和副本语义。
+
+**练习步骤：** 先运行本 target 的关键代码，观察输出或状态；再把示例输入、类型或数据结构替换为自己的场景，并按上文说明检查生命周期、错误状态和边界值。
+
+**编译和运行：** 在工程根目录执行以下命令，单独构建并运行此 target：
+
+```powershell
+cmake --preset mingw
+cmake --build --preset mingwbuild --target cpp20_lambda
+.\build\mingw\bin\cpp20_lambda.exe
+```
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：参考介绍显式捕获 this、复制当前对象的 *this、lambda 模板形参和参数包捕获。
+
+**原始参考：** [CSDN 参考文章](https://blog.csdn.net/fengbingchun/article/details/141787122)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp20_lambda/main.cpp 第 13 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp20/cpp20_lambda/main.cpp#L13)。
 
 ---

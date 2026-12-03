@@ -18,6 +18,31 @@ struct Error3 {
     Error3 e3{ 11, 23 }; // c++14之后允许
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 在聚合成员上提供默认成员初始化，调用方仍可用花括号按字段顺序初始化并省略默认项；本 target 另外调用 std::format，因此整体编译需要 C++20 标准库实现，不能仅切到 C++14。
+
+**练习步骤：** 先运行关键代码观察输出，再替换成员默认值和初始化项，检查省略字段的默认值及字段声明顺序。
+
+**编译和运行：** 源文件实际使用的语法/标准库高于 cpp14 子工程的 C++14 设置。若只想单独演示当前源码，可从工程根目录用对应标准编译：
+
+```powershell
+g++ -std=c++20 .\cpp14\cpp14_aggregate_class\main.cpp -o .\cpp14_aggregate_class.exe
+.\cpp14_aggregate_class.exe
+```
+
+这条命令与仓库中 cpp14 子工程的 CMake target 设置不同；std::format 还要求标准库实现该功能。
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：在聚合成员上提供默认成员初始化，调用方仍可用花括号按字段顺序初始化并省略默认项；本 target 另外调用 std::format，因此整体编译需要 C++20 标准库实现，不能仅切到 C++14。
+
+**原始参考：** [原始教程](https://subingwen.cn/cpp/aggregate-class)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp14_aggregate_class/main.cpp 第 103 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp14/cpp14_aggregate_class/main.cpp#L103)。
 
 ---

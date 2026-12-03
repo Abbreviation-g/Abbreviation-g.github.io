@@ -19,6 +19,31 @@
         // 2.模板参数类型必须书T[]，[]不能丢; 释放内存时通过delete[]释放内存
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 优先用 std::make_unique<T>(args...) 创建单对象，用 make_unique<T[]>(n) 管理数组；通过自定义 deleter 接管非 new/delete 资源。智能指针不可复制，只能移动。 本文件还实际调用 C++17 折叠表达式，因此当前 target 需要至少 C++17；这与 make_unique 本身从 C++14 提供是两回事。
+
+**练习步骤：** 先运行关键代码，再调整对象构造参数、数组长度和 move 位置，观察唯一所有权如何转移以及离开作用域时资源如何释放。
+
+**编译和运行：** 源文件实际使用的语法/标准库高于 cpp14 子工程的 C++14 设置。若只想单独演示当前源码，可从工程根目录用对应标准编译：
+
+```powershell
+g++ -std=c++17 .\cpp14\cpp14_unique_ptr\main.cpp -o .\cpp14_unique_ptr.exe
+.\cpp14_unique_ptr.exe
+```
+
+这条命令与仓库中 cpp14 子工程的 CMake target 设置不同；这里使用 C++17 是为了源码中的折叠表达式。
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：优先用 std::make_unique<T>(args...) 创建单对象，用 make_unique<T[]>(n) 管理数组；通过自定义 deleter 接管非 new/delete 资源。智能指针不可复制，只能移动。 本文件还实际调用 C++17 折叠表达式，因此当前 target 需要至少 C++17；这与 make_unique 本身从 C++14 提供是两回事。
+
+**原始参考：** [原始教程](https://subingwen.cn/cpp/unique_ptr_14/)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp14_unique_ptr/main.cpp 第 36 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp14/cpp14_unique_ptr/main.cpp#L36)。
 
 ---

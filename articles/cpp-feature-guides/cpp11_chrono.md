@@ -17,6 +17,30 @@ chrono::milliseconds ms{ 3 }; // 3ms
         chrono::duration<double, std::ratio<1, 60>> hz{ 6.5 }; // 1/60*6.5 秒
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 使用 steady_clock 记录耗时起止点，用 duration_cast 转换并打印差值；用 system_clock 获取日历时间。计时应选单调时钟，避免系统时钟校准影响间隔测量。
+
+**练习步骤：** 先运行本 target 的关键代码，观察输出或状态；再把示例输入、类型或数据结构替换为自己的场景，并按上文说明检查生命周期、错误状态和边界值。
+
+**编译和运行：** 在工程根目录执行以下命令，单独构建并运行此 target：
+
+```powershell
+cmake --preset mingw
+cmake --build --preset mingwbuild --target cpp11_chrono
+.\build\mingw\bin\cpp11_chrono.exe
+```
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：使用 steady_clock 记录耗时起止点，用 duration_cast 转换并打印差值；用 system_clock 获取日历时间。计时应选单调时钟，避免系统时钟校准影响间隔测量。
+
+**原始参考：** [原始教程](https://subingwen.cn/cpp/chrono/)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp11_chrono/main.cpp 第 81 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp11/cpp11_chrono/main.cpp#L81)。
 
 ---

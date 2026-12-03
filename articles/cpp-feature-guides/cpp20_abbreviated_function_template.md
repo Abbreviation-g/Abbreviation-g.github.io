@@ -16,6 +16,24 @@ concept C4 = std::is_integral_v<T> && std::is_unsigned_v<T> && sizeof(T) < sizeo
     void f4(const C3 auto*, C4 auto&); // same as template<C3 T, C4 U> void f4(const T*, U&);
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 将模板函数参数写成 auto，例如 auto twice(auto value)，需要约束时写 concept auto；编译器会按参数组合生成函数模板特化。多参数需同类型时显式写 concept 或 requires 限制。
+
+**练习步骤：** 先运行本 target 的关键代码，观察输出或状态；再把示例输入、类型或数据结构替换为自己的场景，并按上文说明检查生命周期、错误状态和边界值。
+
+**编译和运行：** 在工程根目录执行以下命令，单独构建并运行此 target：
+
+```powershell
+cmake --preset mingw
+cmake --build --preset mingwbuild --target cpp20_abbreviated_function_template
+.\build\mingw\bin\cpp20_abbreviated_function_template.exe
+```
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp20_abbreviated_function_template/main.cpp 第 21 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp20/cpp20_abbreviated_function_template/main.cpp#L21)。
 
 ---

@@ -19,6 +19,31 @@ std::string read() const {
             return m_data;
 ```
 
+<!-- codex-expanded-guide:start -->
+
+## 使用方法
+
+**实际用法：** 读操作用 shared_lock<shared_timed_mutex> 并发持有共享锁，写操作用 unique_lock 独占访问；选择 timed API 时处理超时结果。本 target 另外使用 std::format，实际编译依赖 C++20 标准库。
+
+**练习步骤：** 先运行关键代码，再增加读者和写者线程，观察共享读锁与独占写锁如何协调；检查所有访问共享数据的路径都使用同一把锁。
+
+**编译和运行：** 源文件实际使用的语法/标准库高于 cpp14 子工程的 C++14 设置。若只想单独演示当前源码，可从工程根目录用对应标准编译：
+
+```powershell
+g++ -std=c++20 -pthread .\cpp14\cpp14_shared_lock\main.cpp -o .\cpp14_shared_lock.exe
+.\cpp14_shared_lock.exe
+```
+
+这条命令与仓库中 cpp14 子工程的 CMake target 设置不同；std::format 还要求标准库实现该功能。
+
+## 源码参考链接要点
+
+以下为源码注释所列资料的摘要转述，保留原链接供核对：读操作用 shared_lock<shared_timed_mutex> 并发持有共享锁，写操作用 unique_lock 独占访问；选择 timed API 时处理超时结果。本 target 另外使用 std::format，实际编译依赖 C++20 标准库。
+
+**原始参考：** [配套视频](https://www.bilibili.com/video/BV1HXMh62EE9/)、[原始教程](https://subingwen.cn/cpp/shared_lock/)
+
+<!-- codex-expanded-guide:end -->
+
 **源码定位：** [cpp14_shared_lock/main.cpp 第 46 行附近](https://github.com/Abbreviation-g/learning_cpp_vscode/blob/main/learning_cpp_standards/cpp14/cpp14_shared_lock/main.cpp#L46)。
 
 ---
