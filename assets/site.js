@@ -1,0 +1,204 @@
+(function () {
+"use strict";
+const repository = "Abbreviation-g/Abbreviation-g.github.io";
+const fileApi = "https://api.github.com/repos/" + repository + "/contents/posts.json";
+const one = function (selector) { return document.querySelector(selector); };
+let posts = [], category = "全部", query = "", editing = null, activePost = null, token = "", toastTimer;
+
+function esc(value) {
+  return String(value == null ? "" : value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+function dateLabel(value) {
+  const parts = String(value || "").split("-");
+  return parts.length === 3 ? parts[0] + " 年 " + Number(parts[1]) + " 月 " + Number(parts[2]) + " 日" : esc(value || "");
+}
+function normalize(post) {
+  return { id:String(post.id || ""), title:String(post.title || ""), date:String(post.date || ""), category:String(post.category || "随笔"),
+    tags:Array.isArray(post.tags) ? post.tags.map(String) : [], excerpt:String(post.excerpt || ""), content:String(post.content || ""),
+    source:String(post.source || "site"), sourceUrl:String(post.sourceUrl || "") };
+}
+function render() {
+  const cats = ["全部"].concat(Array.from(new Set(posts.map(function (post) { return post.category; }))).sort());
+  one("#categoryFilters").innerHTML = cats.map(function (item) {
+    return '<button class="filter' + (category === item ? " active" : "") + '" data-filter="' + esc(item) + '" type="button">' + esc(item) + "</button>";
+  }).join("");
+  one("#categoryFilters").querySelectorAll("[data-filter]").forEach(function (button) {
+    button.addEventListener("click", function () { category = button.dataset.filter; render(); });
+  });
+  const counts = new Map();
+  posts.forEach(function (post) { counts.set(post.category, (counts.get(post.category) || 0) + 1); });
+  one("#categoryStats").innerHTML = Array.from(counts.entries()).sort(function (a,b) { return b[1] - a[1]; }).map(function (pair) {
+    return '<li><button data-side="' + esc(pair[0]) + '" type="button"><span>' + esc(pair[0]) + "</span><span>" + pair[1] + "</span></button></li>";
+  }).join("");
+  one("#categoryStats").querySelectorAll("[data-side]").forEach(function (button) {
+    button.addEventListener("click", function () { category = button.dataset.side; render(); one("#articles").scrollIntoView({behavior:"smooth"}); });
+  });
+  one("#importedCount").textContent = String(posts.filter(function (post) { return post.source === "csdn"; }).length);
+  const q = query.trim().toLowerCase();
+  const list = posts.filter(function (post) {
+    const categoryOk = category === "全部" || post.category === category;
+    const text = [post.title,post.excerpt,post.category,post.tags.join(" ")].join(" ").toLowerCase();
+    return categoryOk && (!q || text.includes(q));
+  }).sort(function (a,b) { return b.date.localeCompare(a.date); });
+  one("#postList").innerHTML = list.map(function (post) {
+    const tags = post.tags.slice(0,3).map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("");
+    return '<button class="post-card" data-id="' + esc(post.id) + '" type="button"><span class="post-top"><span class="post-category">' + esc(post.category) + '</span><span class="post-date">' + dateLabel(post.date) + "</span></span><strong class=\"post-title\">" + esc(post.title) + '</strong><span class="post-excerpt">' + esc(post.excerpt || "打开文章查看正文与相关链接。") + '</span><span class="post-bottom"><span class="tags">' + tags + '</span><span class="post-arrow">↗</span></span></button>';
+  }).join("");
+  one("#postList").hidden = list.length === 0;
+  one("#emptyState").hidden = list.length !== 0;
+  one("#postsSummary").textContent = "显示 " + list.length + " / " + posts.length + " 篇文章";
+  one("#postList").querySelectorAll("[data-id]").forEach(function (button) {
+    button.addEventListener("click", function () { const post = posts.find(function (item) { return item.id === button.dataset.id; }); if (post) openReader(post); });
+  });
+}
+function inlineMarkdown(source) {
+  let value = esc(source);
+  value = value.replace(/`([^`]+)`/g, "<code>$1</code>");
+  value = value.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  value = value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  value = value.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return value;
+}
+function renderMarkdown(source) {
+  const lines = String(source).replace(/\r\n?/g, "\n").split("\n");
+  let html = "", paragraph = [], list = "", code = false, codeLines = [];
+  function closeList() { if (list) { html += "</" + list + ">"; list = ""; } }
+  function flushParagraph() {
+    if (paragraph.length) { html += "<p>" + inlineMarkdown(paragraph.join(" ")) + "</p>"; paragraph = []; }
+  }
+  lines.forEach(function (line) {
+    if (/^\s*`{3}/.test(line)) {
+      flushParagraph(); closeList();
+      if (code) { html += "<pre><code>" + esc(codeLines.join("\n")) + "</code></pre>"; codeLines = []; code = false; }
+      else code = true;
+      return;
+    }
+    if (code) { codeLines.push(line); return; }
+    if (!line.trim()) { flushParagraph(); closeList(); return; }
+    const heading = line.match(/^(#{1,4})\s+(.+)$/);
+    if (heading) { flushParagraph(); closeList(); const level = Math.min(5, heading[1].length + 1); html += "<h" + level + ">" + inlineMarkdown(heading[2]) + "</h" + level + ">"; return; }
+    if (/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)) { flushParagraph(); closeList(); html += "<hr>"; return; }
+    const quote = line.match(/^>\s?(.*)$/);
+    if (quote) { flushParagraph(); closeList(); html += "<blockquote><p>" + inlineMarkdown(quote[1]) + "</p></blockquote>"; return; }
+    const item = line.match(/^\s*(?:([-*+])|(\d+)\.)\s+(.+)$/);
+    if (item) {
+      flushParagraph();
+      const type = item[2] ? "ol" : "ul";
+      if (list && list !== type) closeList();
+      if (!list) { list = type; html += "<" + list + ">"; }
+      html += "<li>" + inlineMarkdown(item[3]) + "</li>";
+      return;
+    }
+    closeList(); paragraph.push(line);
+  });
+  flushParagraph(); closeList();
+  if (code) html += "<pre><code>" + esc(codeLines.join("\n")) + "</code></pre>";
+  return html;
+}
+function openReader(post) {
+  activePost = post;
+  const source = post.sourceUrl ? '<a class="button outline" href="' + esc(post.sourceUrl) + '" target="_blank" rel="noopener noreferrer">阅读 CSDN 原文 ↗</a>' : "";
+  const body = post.content.trim() ? '<div class="reader-body">' + renderMarkdown(post.content) + "</div>" : '<div class="reader-note">本站已导入标题、摘要和日期。原始正文保留在 CSDN；你可以编辑这篇文章并补充 Markdown 正文。</div>';
+  one("#readerContent").innerHTML = '<div class="reader-meta"><span class="reader-category">' + esc(post.category) + "</span><span>" + dateLabel(post.date) + '</span></div><h2 id="readerTitle">' + esc(post.title) + "</h2>" + (post.excerpt ? '<div class="reader-excerpt">' + esc(post.excerpt) + "</div>" : "") + body + '<div class="reader-actions">' + source + '<button class="button outline" id="editCurrent" type="button">编辑这篇文章</button></div>';
+  one("#readerModal").hidden = false;
+  history.replaceState(null,"","#" + encodeURIComponent(post.id));
+  one("#editCurrent").addEventListener("click",function () { closeReader(false); openEditor(post); });
+}
+function closeReader(clear) {
+  one("#readerModal").hidden = true; activePost = null;
+  if (clear !== false && location.hash) history.replaceState(null,"",location.pathname + location.search);
+}
+function message(text, kind) { one("#editorStatus").textContent = text || ""; one("#editorStatus").className = kind || ""; }
+function setConnected(value) {
+  one("#savePostButton").disabled = !value;
+  one("#githubToken").hidden = value; one("#connectButton").hidden = value; one("#disconnectButton").hidden = !value;
+  one("#connectionLabel").textContent = value ? "已连接到 GitHub" : "连接 GitHub 仓库";
+  one("#tokenHelp").textContent = value ? "令牌只保存在当前页面内存；刷新或关闭页面后自动清除。" : "输入仅授予此仓库 Contents 读写权限的 Fine-grained token。令牌只保存在当前页面内存。";
+}
+function openEditor(post) {
+  editing = post || null;
+  one("#editorTitle").textContent = post ? "编辑文章" : "写一篇技术笔记";
+  one("#postTitle").value = post ? post.title : "";
+  one("#postDate").value = post ? post.date : new Date().toISOString().slice(0,10);
+  one("#postCategory").value = post ? post.category : "";
+  one("#postTags").value = post ? post.tags.join(", ") : "";
+  one("#postExcerpt").value = post ? post.excerpt : "";
+  one("#postContent").value = post ? post.content : "";
+  message(post && post.source === "csdn" && !post.content ? "这篇 CSDN 文章目前只有摘要；填写正文后会一同保存。" : "", "");
+  one("#editorModal").hidden = false;
+  if (token) one("#postTitle").focus(); else one("#githubToken").focus();
+}
+async function connect() {
+  const value = one("#githubToken").value.trim();
+  if (!value) { message("请先粘贴 Fine-grained token。","error"); one("#githubToken").focus(); return; }
+  one("#connectButton").disabled = true; message("正在验证仓库访问权限…","");
+  try {
+    const response = await fetch(fileApi + "?ref=main", {headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + value,"X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
+    if (!response.ok) throw new Error("permission");
+    await response.json(); token = value; one("#githubToken").value = ""; setConnected(true); message("连接成功。现在可以创建或修改文章。","success");
+  } catch (error) { message("连接失败。请确认 token 授予本仓库 Contents 读写权限。","error"); }
+  finally { one("#connectButton").disabled = false; }
+}
+function encode64(value) {
+  const bytes = new TextEncoder().encode(value); let binary = "";
+  for (let i=0;i<bytes.length;i+=0x8000) binary += String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(binary);
+}
+function decode64(value) {
+  const binary = atob(String(value).replaceAll(String.fromCharCode(10),"")); const bytes = new Uint8Array(binary.length);
+  for (let i=0;i<binary.length;i++) bytes[i] = binary.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+async function save(event) {
+  event.preventDefault();
+  if (!token) { message("先连接 GitHub，再保存文章。","error"); one("#githubToken").focus(); return; }
+  const title = one("#postTitle").value.trim(), cat = one("#postCategory").value.trim();
+  if (!title || !cat) { message("请填写文章标题和分类。","error"); return; }
+  const id = editing ? editing.id : "post-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
+  const post = normalize({id:id,title:title,date:one("#postDate").value || new Date().toISOString().slice(0,10),category:cat,
+    tags:one("#postTags").value.split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean),excerpt:one("#postExcerpt").value.trim(),
+    content:one("#postContent").value,source:editing ? editing.source : "site",sourceUrl:editing ? editing.sourceUrl : ""});
+  one("#savePostButton").disabled = true; message("正在提交文章到 GitHub…","");
+  try {
+    const read = await fetch(fileApi + "?ref=main",{headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + token,"X-GitHub-Api-Version":"2022-11-28"},cache:"no-store"});
+    if (!read.ok) throw new Error("read");
+    const file = await read.json(), data = JSON.parse(decode64(file.content));
+    const latest = Array.isArray(data.posts) ? data.posts.map(normalize) : [];
+    const index = latest.findIndex(function (item) { return item.id === id; });
+    if (index >= 0) latest[index] = post; else latest.unshift(post);
+    latest.sort(function (a,b) { return b.date.localeCompare(a.date); });
+    data.updatedAt = new Date().toISOString(); data.posts = latest;
+    const write = await fetch(fileApi,{method:"PUT",headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer " + token,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:JSON.stringify({message:(index>=0?"更新博客：":"新增博客：")+title,content:encode64(JSON.stringify(data,null,2)+"\n"),sha:file.sha,branch:"main"})});
+    if (!write.ok) throw new Error("write");
+    await write.json(); posts = latest; category = "全部"; query = ""; one("#searchInput").value = ""; render(); one("#editorModal").hidden = true;
+    showToast("文章已写入 GitHub。Pages 部署后，其他访客也会看到更新。");
+  } catch (error) { message("保存失败。请检查仓库权限和网络；若 posts.json 刚有改动，请刷新后重新编辑。","error"); one("#savePostButton").disabled = false; }
+}
+function showToast(text) {
+  const node = one("#toast"); node.textContent = text; node.hidden = false; clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { node.hidden = true; },3600);
+}
+function closeEditor() { one("#editorModal").hidden = true; message("",""); }
+function setup() {
+  const savedTheme = localStorage.getItem("blog-theme");
+  document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  one("#currentYear").textContent = String(new Date().getFullYear());
+  one("#themeToggle").addEventListener("click",function () { const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = next; localStorage.setItem("blog-theme",next); });
+  one("#writeButton").addEventListener("click",function () { openEditor(null); });
+  one("#connectButton").addEventListener("click",connect);
+  one("#disconnectButton").addEventListener("click",function () { token = ""; setConnected(false); message("已断开连接。",""); });
+  one("#postForm").addEventListener("submit",save);
+  one("#searchInput").addEventListener("input",function () { query = this.value; render(); });
+  one("#resetFilters").addEventListener("click",function () { category = "全部"; query = ""; one("#searchInput").value = ""; render(); });
+  document.querySelectorAll("[data-close-reader]").forEach(function (b) { b.addEventListener("click",function () { closeReader(); }); });
+  document.querySelectorAll("[data-close-editor]").forEach(function (b) { b.addEventListener("click",closeEditor); });
+  document.addEventListener("keydown",function (event) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); one("#searchInput").focus(); }
+    if (event.key === "Escape") { if (!one("#readerModal").hidden) closeReader(); if (!one("#editorModal").hidden) closeEditor(); }
+  });
+  fetch("posts.json",{cache:"no-store"}).then(function (r) { if (!r.ok) throw new Error("data"); return r.json(); })
+    .then(function (data) { posts = Array.isArray(data.posts) ? data.posts.map(normalize) : []; render(); })
+    .catch(function () { posts = []; render(); showToast("文章列表暂时无法加载，请稍后刷新。"); });
+}
+setup();
+})();
