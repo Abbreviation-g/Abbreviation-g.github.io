@@ -2,6 +2,7 @@
 "use strict";
 const repository = "Abbreviation-g/Abbreviation-g.github.io";
 const apiRoot = "https://api.github.com/repos/" + repository;
+const rawRoot = "https://raw.githubusercontent.com/" + repository + "/main/";
 const one = function (selector) { return document.querySelector(selector); };
 let posts = [], category = "全部", query = "", editing = null, activePost = null, token = "", toastTimer;
 
@@ -266,7 +267,7 @@ async function loadArticles() {
       if (typeof path !== "string" || !/^articles\/.*\.md$/i.test(path)) { failures.push(String(path || "invalid index entry")); continue; }
       try {
         const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-        const response = await fetch(new URL(encodedPath, document.baseURI), {cache:"no-store"});
+        const response = await fetch(rawRoot + encodedPath, {cache:"no-store"});
         if (!response.ok) throw new Error("markdown");
         loaded[index] = parseArticle(path, await response.text());
       } catch (error) { failures.push(path); }
