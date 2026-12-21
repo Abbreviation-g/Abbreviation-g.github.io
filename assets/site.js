@@ -2,7 +2,6 @@
 "use strict";
 const repository = "Abbreviation-g/Abbreviation-g.github.io";
 const apiRoot = "https://api.github.com/repos/" + repository;
-const rawRoot = "https://raw.githubusercontent.com/" + repository + "/";
 const one = function (selector) { return document.querySelector(selector); };
 let posts = [], category = "全部", query = "", editing = null, activePost = null, token = "", toastTimer;
 
@@ -197,6 +196,22 @@ function slugify(value) {
   return String(value || "article").normalize("NFKC").trim().toLowerCase()
     .replace(/[\/\\]+/g, "-").replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0,80) || "article";
 }
+async function ensureArticleIndexed(filePath) {
+  const indexPath = "articles/index.json", url = contentsUrl(indexPath);
+  const read = await fetch(url + "?ref=main", {headers:apiHeaders(),cache:"no-store"});
+  if (!read.ok) throw new Error("index-read");
+  const entry = await read.json();
+  const binary = atob(String(entry.content || "").replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, function (character) { return character.charCodeAt(0); });
+  const manifest = JSON.parse(new TextDecoder().decode(bytes));
+  const files = Array.isArray(manifest.files) ? manifest.files.slice() : [];
+  if (files.includes(filePath)) return;
+  files.push(filePath);
+  files.sort();
+  const payload = {message:"更新文章索引",content:encode64(JSON.stringify(Object.assign({},manifest,{files:files}),null,2)+"\n"),branch:"main",sha:entry.sha};
+  const write = await fetch(url, {method:"PUT",headers:Object.assign(apiHeaders(),{"Content-Type":"application/json"}),body:JSON.stringify(payload)});
+  if (!write.ok) throw new Error("index-write");
+}
 async function save(event) {
   event.preventDefault();
   if (!token) { message("先连接 GitHub，再保存文章。","error"); one("#githubToken").focus(); return; }
@@ -209,6 +224,7 @@ async function save(event) {
     excerpt:one("#postExcerpt").value.trim(), content:one("#postContent").value,
     source:editing ? editing.source : "site", sourceUrl:editing ? editing.sourceUrl : ""});
   one("#savePostButton").disabled = true; message("正在提交 Markdown 到 GitHub…","");
+  let indexWarning = false;
   try {
     const url = contentsUrl(filePath);
     let sha = "";
@@ -225,33 +241,35 @@ async function save(event) {
       throw new Error("write");
     }
     await write.json();
+    try { await ensureArticleIndexed(filePath); } catch (error) { indexWarning = true; }
     const index = posts.findIndex(function (item) { return item.path === filePath; });
     if (index >= 0) posts[index] = post; else posts.unshift(post);
     posts.sort(function (a,b) { return b.date.localeCompare(a.date); });
     category = "全部"; query = ""; one("#searchInput").value = ""; render(); one("#editorModal").hidden = true;
-    showToast("Markdown 已写入 articles/。Pages 部署后即可看到更新。");
+    showToast(indexWarning ? "文章已保存，但文章索引更新失败；请稍后重新保存。" : "Markdown 已写入 articles/。Pages 部署后即可看到更新。");
   } catch (error) {
     message(error.message === "conflict" ? "保存冲突：同名文件已存在或远端内容已变化，请刷新后重试。" : "保存失败。请检查仓库权限和网络后重试。","error");
     one("#savePostButton").disabled = false;
   }
 }
 async function loadArticles() {
-  const response = await fetch(apiRoot + "/git/trees/main?recursive=1", {headers:apiHeaders(),cache:"no-store"});
-  if (!response.ok) throw new Error("tree");
-  const tree = await response.json();
-  if (tree.truncated) throw new Error("truncated");
-  const files = (tree.tree || []).filter(function (entry) { return entry.type === "blob" && /^articles\/.*\.md$/i.test(entry.path); });
+  const indexResponse = await fetch(new URL("articles/index.json", document.baseURI), {cache:"no-store"});
+  if (!indexResponse.ok) throw new Error("index");
+  const manifest = await indexResponse.json();
+  const files = Array.isArray(manifest.files) ? manifest.files : [];
+  if (!files.length) throw new Error("index");
   let next = 0;
   const loaded = new Array(files.length), failures = [];
   async function worker() {
     while (next < files.length) {
-      const index = next++, entry = files[index];
+      const index = next++, path = files[index];
+      if (typeof path !== "string" || !/^articles\/.*\.md$/i.test(path)) { failures.push(String(path || "invalid index entry")); continue; }
       try {
-        const path = entry.path.split("/").map(encodeURIComponent).join("/");
-        const response = await fetch(rawRoot + (tree.sha || "main") + "/" + path);
-        if (!response.ok) throw new Error("raw");
-        loaded[index] = parseArticle(entry.path, await response.text());
-      } catch (error) { failures.push(entry.path); }
+        const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+        const response = await fetch(new URL(encodedPath, document.baseURI), {cache:"no-store"});
+        if (!response.ok) throw new Error("markdown");
+        loaded[index] = parseArticle(path, await response.text());
+      } catch (error) { failures.push(path); }
     }
   }
   await Promise.all(Array.from({length:Math.min(8,files.length)},worker));
