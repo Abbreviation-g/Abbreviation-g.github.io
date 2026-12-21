@@ -94,6 +94,7 @@ function render() {
 function inlineMarkdown(source) {
   let value = esc(source);
   value = value.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
+  value = value.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)/g, '<img src="$2" alt="$1" loading="lazy">');
   value = value.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   value = value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   value = value.replace(/\*([^*]+)\*/g, "<em>$1</em>");
