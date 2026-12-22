@@ -9,24 +9,17 @@ source: "csdn"
 sourceUrl: "https://blog.csdn.net/ASDQWE09876/article/details/163246048"
 ---
 
-# 在visual studio中创建和使用动态库
-## 1.创建静态库
-
-### 1.创建项目
-
+# 1.创建静态库
+## 1.创建项目
 打开visual studio，在搜索框中输入动态库
- ![在这里插入图片描述](/assets/csdn/images/e6374d5ccc63253d2ac556b3.png)
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/37e054ae7ba945e7b92dda1c91450ff6.png)
 
 点击下一步，输入项目名称，点击确定，这里我输入的动态库名称是`my_sort_shared_lib`
-
-### 2.准备源码
-
+## 2.准备源码
 > 进入项目之后删除所有默认的的.h和.cpp，然后创建自己的源文件和头文件
-
-1. 添加头文件 sort_algorithms.h  在解决方案资源管理器视图找到my_sort_static_lib下的头文件，右键点击添加->新建项，输入 sort_algorithms.h
-
+1. 添加头文件`sort_algorithms.h`
+在解决方案资源管理器视图找到my_sort_static_lib下的头文件，右键点击添加->新建项，输入`sort_algorithms.h`
 > 值得注意的是，这五个排序方法是要被导出的，因此要添加`__declspec(dllexport)`宏导出符号
-
 ```cpp
 #pragma once
 
@@ -50,10 +43,12 @@ namespace sort_algorithms {
 	__declspec(dllexport) std::vector<int> quick_sort(std::vector<int> values);
 
 } // namespace sort_algorithms
+
+
 ```
 
-2. 添加源文件 sort_algorithms.cpp  在解决方案资源管理器视图找到my_sort_static_lib下的源文件，右键点击添加->新建项，输入 my_sort_static_lib.cpp
-
+2. 添加源文件`sort_algorithms.cpp`
+在解决方案资源管理器视图找到my_sort_static_lib下的源文件，右键点击添加->新建项，输入`my_sort_static_lib.cpp` 
 ```cpp
 #include "sort_algorithms.h"
 
@@ -202,39 +197,31 @@ namespace sort_algorithms {
     }
 
 } // namespace sort_algorithms
+
 ```
-
-### 3.配置
-
+## 3.配置
 1.取消预编译头
- ![在这里插入图片描述](/assets/csdn/images/d8131a62325823bc88176c75.png)
- 2. 配置UTF-8
- ![在这里插入图片描述](/assets/csdn/images/e36b9dda2798edd25c225767.png)
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/412adb778a974e7d9a3704e3f32ca6c9.png)
+2. 配置UTF-8
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/6cceaa6961b047f8996778ea226546e2.png)
 
-### 4.编译并安装
-
-#### 1. 编译
-
+## 4.编译并安装
+### 1. 编译
 按下CTRL+B快捷键，即可编译，编译成功后，编译目录下会生成`my_sort_shared_lib.lib`和`my_sort_shared_lib.dll`文件
-
-#### 2. 安装
-
+### 2. 安装
 此处我们将my_sort_shared_lib安装到`C:\install\my_sort_shared_lib`目录下
+1. sort_algorithms.h
+将`sort_algorithms.h`复制到`C:\install\my_sort_shared_lib\include`目录下
+2. my_sort_shared_lib.lib
+将`my_sort_shared_lib.lib`复制到`C:\install\my_sort_shared_lib\lib`目录下
+3. my_sort_shared_lib.dll
+将`my_sort_shared_lib.dll`复制到`C:\install\my_sort_shared_lib\bin`目录下
 
-1. sort_algorithms.h  将 sort_algorithms.h 复制到 C:\install\my_sort_shared_lib\include 目录下
-2. my_sort_shared_lib.lib  将 my_sort_shared_lib.lib 复制到 C:\install\my_sort_shared_lib\lib 目录下
-3. my_sort_shared_lib.dll  将 my_sort_shared_lib.dll 复制到 C:\install\my_sort_shared_lib\bin 目录下
-
-## 2.创建项目调用my_sort_shared_lib动态库
-
-### 1.创建空白项目
-
+# 2.创建项目调用my_sort_shared_lib动态库
+## 1.创建空白项目
 打开visual studio，项目模板选择空项目，点击下一步，输出项目名`use_my_sort_shared_lib`
-
-### 2.添加源码测试使用my_sort_shared_lib静态库
-
+## 2.添加源码测试使用my_sort_shared_lib静态库
 添加源文件`main.cpp`
-
 ```cpp
 #include <iostream>
 #include <vector>
@@ -286,56 +273,45 @@ int main() {
 
     return 0;
 }
+
 ```
-
-### 3.配置
-
-#### 1.配置头文件搜索路径
-
+## 3.配置
+### 1.配置头文件搜索路径
 项目右键 > 属性 > 配置属性 > C/C++ > 常规 > 附加包含目录
- 添加`C:\install\my_sort_shared_lib\include`
- 点击确定
- ![在这里插入图片描述](/assets/csdn/images/b0aed70961790691bf48ff49.png)
+添加`C:\install\my_sort_shared_lib\include`
+点击确定
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/3ee1eb4d509a478a889a5d0646eb80f4.png)
+### 2.配置库包含路径
+项目右键 > 属性 > 配置属性 > 链接器 > 常规 > 附加库目录 
+添加`C:\install\my_sort_shared_lib\lib`
+点击确定
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/7bd48680d75745d3b1356e41055899fe.png)
+### 3.配置指定依赖库
+项目右键 > 属性 > 配置属性 > 链接器 > 输入 > 附加依赖项 
+添加`my_sort_shared_lib.lib`
+点击确定
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/adc7fe379b984932b16e4a2959227191.png)
+### 4.配置UTF-8
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/6be30639bfee4ff589504a7e1abceaac.png)
 
-#### 2.配置库包含路径
+## 4.编译运行
+### 1. 按下Ctrl+B，可以看到生成成功
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/23188ee73cf648089b46490c0dc4dba3.png)
 
-项目右键 > 属性 > 配置属性 > 链接器 > 常规 > 附加库目录
- 添加`C:\install\my_sort_shared_lib\lib`
- 点击确定
- ![在这里插入图片描述](/assets/csdn/images/446de2bb88835731dd4f9403.png)
 
-#### 3.配置指定依赖库
-
-项目右键 > 属性 > 配置属性 > 链接器 > 输入 > 附加依赖项
- 添加`my_sort_shared_lib.lib`
- 点击确定
- ![在这里插入图片描述](/assets/csdn/images/2843611a6d0cbb0bc352e212.png)
-
-#### 4.配置UTF-8
-
-![在这里插入图片描述](/assets/csdn/images/17ad94ae765165989fb48603.png)
-
-### 4.编译运行
-
-#### 1. 按下Ctrl+B，可以看到生成成功
-
-![在这里插入图片描述](/assets/csdn/images/1d5e4493834b520cd145d688.png)
-
-#### 2.调试运行
-
+### 2.调试运行
 按下F5，可以看到运行失败
- ![在这里插入图片描述](/assets/csdn/images/413cb91a6faf2ebf56c391ea.png)
- 这是因为找不到动态库，解决方法是
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/e6289ffa5f9d416ea342c2112d69a043.png)
+这是因为找不到动态库，解决方法是
+1. 复制`my_sort_shared_lib.dll`到`use_my_sort_shared_lib\x64\Debug`目录下
+2. 将`C:\install\my_sort_shared_lib\bin`添加到环境变量PATH中
+然后再按下F5调试
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/c9b1f32fe84d4bb8b2bceb827372946f.png)
 
-1. 复制 my_sort_shared_lib.dll 到 use_my_sort_shared_lib\x64\Debug 目录下
-2. 将 C:\install\my_sort_shared_lib\bin 添加到环境变量PATH中  然后再按下F5调试 ![在这里插入图片描述](/assets/csdn/images/b362e44e936da6aa6c857636.png)
-
-#### 3.直接运行
-
+### 3.直接运行
 ```powershell
 cd use_my_sort_shared_lib\x64\Debug
 $env:PATH = "C:\install\my_sort_shared_lib\bin;$env:PATH"
 ./use_my_sort_shared_lib.exe
 ```
-
-![在这里插入图片描述](/assets/csdn/images/959af7dd03a17a619a102ad0.png)
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/7ed06fe5d86b43aaae6e8dc7d5c0955d.png)

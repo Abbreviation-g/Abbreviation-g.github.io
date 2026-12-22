@@ -10,9 +10,8 @@ sourceUrl: "https://blog.csdn.net/ASDQWE09876/article/details/163308873"
 ---
 
 # Java 通过 JNI 调用 C++ DLL：关键流程总结
-## Java 通过 JNI 调用 C++ DLL：关键流程总结
 
-### 1. 项目目标
+## 1. 项目目标
 
 本项目演示了 Windows 下最基本的 JNI 调用链：
 
@@ -26,7 +25,7 @@ Java 声明 native 方法
 
 JNI 的核心作用是建立两端共同遵守的二进制接口：Java 端的方法声明决定接口，`javac -h` 生成 C/C++ 函数签名，DLL 必须导出完全匹配的函数，JVM 才能完成绑定。
 
-### 2. 项目中的关键文件
+## 2. 项目中的关键文件
 
 | 文件 | 作用 |
 | --- | --- |
@@ -39,13 +38,13 @@ JNI 的核心作用是建立两端共同遵守的二进制接口：Java 端的�
 | `cpp_native/CMakeLists.txt` | 查找 JNI 头文件并构建动态库 |
 | `cpp_native/CMakePresets.json` | MinGW 配置和构建预设 |
 
-### 3. Java 工程结构
+## 3. Java 工程结构
 
 `java_call_cpp` 是一个 Maven JAR 工程，入口类是 `com.App`。参照 `java_native_access/java_call_cpp` 后，当前工程结构改为：
 
-- maven-jar-plugin  在 JAR 清单中写入 Main-Class: com.App ，因此可以直接使用 java -jar 。
-- maven-resources-plugin  在 prepare-package  阶段把 java_call_cpp/hello.dll  复制到 target ，让 DLL 与 JAR 同级。
-- Hello  加载 DLL 时优先查找类或 JAR 所在目录下的 hello.dll ；如果该位置不存在，则回退到 user.dir/hello.dll ，兼容原来的 classpath 运行方式。
+- `maven-jar-plugin` 在 JAR 清单中写入 `Main-Class: com.App`，因此可以直接使用 `java -jar`。
+- `maven-resources-plugin` 在 `prepare-package` 阶段把 `java_call_cpp/hello.dll` 复制到 `target`，让 DLL 与 JAR 同级。
+- `Hello` 加载 DLL 时优先查找类或 JAR 所在目录下的 `hello.dll`；如果该位置不存在，则回退到 `user.dir/hello.dll`，兼容原来的 classpath 运行方式。
 
 打包后的关键结构如下：
 
@@ -58,34 +57,28 @@ java_call_cpp/
         hello.dll
 ```
 
-### 4. 完整调用链
+## 4. 完整调用链
 
-#mermaid-svg-DR08WsrEnxmZTxhD{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-svg-DR08WsrEnxmZTxhD .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-svg-DR08WsrEnxmZTxhD .error-icon{fill:#552222;}#mermaid-svg-DR08WsrEnxmZTxhD .error-text{fill:#552222;stroke:#552222;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-thickness-normal{stroke-width:1px;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-thickness-thick{stroke-width:3.5px;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-pattern-solid{stroke-dasharray:0;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-svg-DR08WsrEnxmZTxhD .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-svg-DR08WsrEnxmZTxhD .marker{fill:#333333;stroke:#333333;}#mermaid-svg-DR08WsrEnxmZTxhD .marker.cross{stroke:#333333;}#mermaid-svg-DR08WsrEnxmZTxhD svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-svg-DR08WsrEnxmZTxhD p{margin:0;}#mermaid-svg-DR08WsrEnxmZTxhD .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mermaid-svg-DR08WsrEnxmZTxhD .cluster-label text{fill:#333;}#mermaid-svg-DR08WsrEnxmZTxhD .cluster-label span{color:#333;}#mermaid-svg-DR08WsrEnxmZTxhD .cluster-label span p{background-color:transparent;}#mermaid-svg-DR08WsrEnxmZTxhD .label text,#mermaid-svg-DR08WsrEnxmZTxhD span{fill:#333;color:#333;}#mermaid-svg-DR08WsrEnxmZTxhD .node rect,#mermaid-svg-DR08WsrEnxmZTxhD .node circle,#mermaid-svg-DR08WsrEnxmZTxhD .node ellipse,#mermaid-svg-DR08WsrEnxmZTxhD .node polygon,#mermaid-svg-DR08WsrEnxmZTxhD .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mermaid-svg-DR08WsrEnxmZTxhD .rough-node .label text,#mermaid-svg-DR08WsrEnxmZTxhD .node .label text,#mermaid-svg-DR08WsrEnxmZTxhD .image-shape .label,#mermaid-svg-DR08WsrEnxmZTxhD .icon-shape .label{text-anchor:middle;}#mermaid-svg-DR08WsrEnxmZTxhD .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-svg-DR08WsrEnxmZTxhD .rough-node .label,#mermaid-svg-DR08WsrEnxmZTxhD .node .label,#mermaid-svg-DR08WsrEnxmZTxhD .image-shape .label,#mermaid-svg-DR08WsrEnxmZTxhD .icon-shape .label{text-align:center;}#mermaid-svg-DR08WsrEnxmZTxhD .node.clickable{cursor:pointer;}#mermaid-svg-DR08WsrEnxmZTxhD .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#mermaid-svg-DR08WsrEnxmZTxhD .arrowheadPath{fill:#333333;}#mermaid-svg-DR08WsrEnxmZTxhD .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mermaid-svg-DR08WsrEnxmZTxhD .flowchart-link{stroke:#333333;fill:none;}#mermaid-svg-DR08WsrEnxmZTxhD .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#mermaid-svg-DR08WsrEnxmZTxhD .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#mermaid-svg-DR08WsrEnxmZTxhD .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mermaid-svg-DR08WsrEnxmZTxhD .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mermaid-svg-DR08WsrEnxmZTxhD .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mermaid-svg-DR08WsrEnxmZTxhD .cluster text{fill:#333;}#mermaid-svg-DR08WsrEnxmZTxhD .cluster span{color:#333;}#mermaid-svg-DR08WsrEnxmZTxhD div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-svg-DR08WsrEnxmZTxhD .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mermaid-svg-DR08WsrEnxmZTxhD rect.text{fill:none;stroke-width:0;}#mermaid-svg-DR08WsrEnxmZTxhD .icon-shape,#mermaid-svg-DR08WsrEnxmZTxhD .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#mermaid-svg-DR08WsrEnxmZTxhD .icon-shape p,#mermaid-svg-DR08WsrEnxmZTxhD .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#mermaid-svg-DR08WsrEnxmZTxhD .icon-shape .label rect,#mermaid-svg-DR08WsrEnxmZTxhD .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mermaid-svg-DR08WsrEnxmZTxhD .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-svg-DR08WsrEnxmZTxhD .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-svg-DR08WsrEnxmZTxhD :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}
-
-App.main()
-
-new Hello().helloFromCPP()
-
-Hello 静态初始化
-
-System.load(JAR 同级或 user.dir 下的 hello.dll)
-
-JVM 加载 DLL
-
-查找 Java_com_Hello_helloFromCPP
-
-执行 C++ printf()
+```mermaid
+flowchart LR
+    A["App.main()"] --> B["new Hello().helloFromCPP()"]
+    B --> C["Hello 静态初始化"]
+    C --> D["System.load(JAR 同级或 user.dir 下的 hello.dll)"]
+    D --> E["JVM 加载 DLL"]
+    E --> F["查找 Java_com_Hello_helloFromCPP"]
+    F --> G["执行 C++ printf()"]
+```
 
 实际运行顺序如下：
 
-1. JVM 进入 com.App.main() 。
-2. new Hello()  首次使用 Hello  类，触发其静态初始化块。
-3. 静态初始化块优先加载 JAR 同级目录中的 hello.dll ，否则回退到当前工作目录中的 hello.dll 。
-4. Java 调用 helloFromCPP() 。
+1. JVM 进入 `com.App.main()`。
+2. `new Hello()` 首次使用 `Hello` 类，触发其静态初始化块。
+3. 静态初始化块优先加载 JAR 同级目录中的 `hello.dll`，否则回退到当前工作目录中的 `hello.dll`。
+4. Java 调用 `helloFromCPP()`。
 5. JVM 在 DLL 中查找与该方法匹配的 JNI 导出符号。
-6. JVM 进入 C++ 实现并输出 im from cpp 。
+6. JVM 进入 C++ 实现并输出 `im from cpp`。
 
-### 5. Java 端声明 native 方法
+## 5. Java 端声明 native 方法
 
 `Hello.java` 中的关键代码为：
 
@@ -122,11 +115,11 @@ public class Hello {
 
 关键点：
 
-- native  表示该方法只有 Java 声明，具体实现位于本地动态库中。
-- 当前方法是实例方法，没有业务参数，返回值为 void ，JNI 描述符是 ()V 。
-- 项目使用 System.load(绝对路径) ，不是 System.loadLibrary("hello") 。
-- 使用 java -jar target/java_call_cpp-1.0-SNAPSHOT.jar  时，DLL 应位于 JAR 同级目录，即 target/hello.dll 。
-- 使用 java -cp target/classes com.App  时，如果 target/classes/hello.dll  不存在，会回退加载当前工作目录下的 hello.dll 。
+- `native` 表示该方法只有 Java 声明，具体实现位于本地动态库中。
+- 当前方法是实例方法，没有业务参数，返回值为 `void`，JNI 描述符是 `()V`。
+- 项目使用 `System.load(绝对路径)`，不是 `System.loadLibrary("hello")`。
+- 使用 `java -jar target/java_call_cpp-1.0-SNAPSHOT.jar` 时，DLL 应位于 JAR 同级目录，即 `target/hello.dll`。
+- 使用 `java -cp target/classes com.App` 时，如果 `target/classes/hello.dll` 不存在，会回退加载当前工作目录下的 `hello.dll`。
 
 `App.java` 发起实际调用：
 
@@ -134,7 +127,7 @@ public class Hello {
 new Hello().helloFromCPP();
 ```
 
-### 6. 生成 JNI 头文件
+## 6. 生成 JNI 头文件
 
 在 `java_call_cpp` 目录中执行：
 
@@ -171,12 +164,12 @@ Java_ + com + Hello + helloFromCPP
 
 两个由 JVM 自动传入的参数分别是：
 
-- JNIEnv * ：JNI 环境指针，用于字符串转换、对象访问、异常处理等 JNI 操作。
-- jobject ：调用该非静态 native 方法的当前 Hello  对象；如果 Java 方法是 static native ，这里会改为 jclass 。
+- `JNIEnv *`：JNI 环境指针，用于字符串转换、对象访问、异常处理等 JNI 操作。
+- `jobject`：调用该非静态 native 方法的当前 `Hello` 对象；如果 Java 方法是 `static native`，这里会改为 `jclass`。
 
 生成文件中的 `extern "C"` 用于关闭 C++ 名字改编，`JNIEXPORT` 负责导出符号，`JNICALL` 指定 JNI 调用约定。带有 `DO NOT EDIT THIS FILE` 标记的头文件不应手工修改。
 
-### 7. C++ 实现 JNI 函数
+## 7. C++ 实现 JNI 函数
 
 `cpp_native/src/com_Hello.cpp` 按生成的声明实现函数：
 
@@ -194,7 +187,7 @@ JNIEXPORT void JNICALL Java_com_Hello_helloFromCPP
 
 C++ 函数名、返回值、参数顺序和调用约定必须与生成的头文件完全一致。本例没有 Java 业务参数和返回值，因此不涉及 `jstring`、`jint` 等类型转换。
 
-### 8. 使用 CMake 构建 DLL
+## 8. 使用 CMake 构建 DLL
 
 `CMakeLists.txt` 的核心配置是：
 
@@ -210,10 +203,10 @@ target_include_directories(hello PRIVATE
 )
 ```
 
-- add_library(hello SHARED ...)  创建动态库目标。
-- find_package(JNI REQUIRED)  根据 JDK 环境查找 jni.h  和 Windows 平台的 jni_md.h 。
-- JAVA_HOME  应指向有效的 JDK，Java 与 DLL 的体系结构必须一致，例如都为 x64。
-- 本例的 DLL 由 JVM 加载，C++ 代码也没有主动创建 JVM，因此当前实现只需要 JNI 头文件，不需要显式链接 jvm.lib 。
+- `add_library(hello SHARED ...)` 创建动态库目标。
+- `find_package(JNI REQUIRED)` 根据 JDK 环境查找 `jni.h` 和 Windows 平台的 `jni_md.h`。
+- `JAVA_HOME` 应指向有效的 JDK，Java 与 DLL 的体系结构必须一致，例如都为 x64。
+- 本例的 DLL 由 JVM 加载，C++ 代码也没有主动创建 JVM，因此当前实现只需要 JNI 头文件，不需要显式链接 `jvm.lib`。
 
 项目提供了 MinGW 预设。正常情况下可在 `cpp_native` 目录执行：
 
@@ -237,7 +230,7 @@ cmake --build ./build/jni
 
 对应产物为 `cpp_native/build/jni/libhello.dll`。
 
-### 9. 将 DLL 交给 Java 工程
+## 9. 将 DLL 交给 Java 工程
 
 MinGW/CMake 生成的是 `libhello.dll`，但当前 Java 代码加载的文件名是 `hello.dll`，所以需要先复制并改名到 `java_call_cpp` 目录。
 
@@ -255,7 +248,7 @@ cp -f \
 
 `libhello.dll.a` 是供其他原生程序链接 DLL 时使用的导入库，Java 运行本例不需要它。项目的 Git 忽略规则也不会提交 DLL，因此新环境需要重新构建并执行复制步骤。
 
-### 10. 打包并使用 java -jar 测试
+## 10. 打包并使用 java -jar 测试
 
 在 `java_call_cpp` 目录执行：
 
@@ -287,14 +280,14 @@ im from cpp
 2. JVM 找到正确的 JNI 导出符号。
 3. Java 调用已经进入 C++ 实现。
 
-### 11. 修改接口时必须同步的内容
+## 11. 修改接口时必须同步的内容
 
 只要修改以下任一内容，就必须重新执行 `javac -h`、同步头文件、重新构建 DLL：
 
 - Java 包名；
 - Java 类名；
 - native 方法名；
-- 方法是否为 static ；
+- 方法是否为 `static`；
 - 参数类型或数量；
 - 返回值类型；
 - native 方法是否重载。
@@ -311,7 +304,7 @@ Hello.java 中的 native 声明
 
 不要通过手工修改生成的头文件来反向改变 Java 接口。
 
-### 12. 常见失败位置
+## 12. 常见失败位置
 
 | 现象 | 重点检查 |
 | --- | --- |
@@ -322,16 +315,9 @@ Hello.java 中的 native 声明
 | CMake 提示源码目录与缓存目录不一致 | 项目目录曾移动；使用新的构建目录重新配置 |
 | 修改 Java 接口后仍执行旧逻辑 | 重新生成头文件、重建 DLL，并覆盖 `java_call_cpp/hello.dll` |
 
-## 完整代码
-
-### 1.java端，工程名
-
-java_call_cpp
-
-#### 1.
-
-pom.xml
-
+# 完整代码
+## 1.java端，工程名`java_call_cpp`
+### 1.`pom.xml`
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -392,11 +378,7 @@ pom.xml
   </build>
 </project>
 ```
-
-#### 2.
-
-src\main\java\com\Hello.java
-
+### 2.`src\main\java\com\Hello.java`
 ```java
 package com;
 
@@ -417,11 +399,7 @@ public class Hello {
     }
 }
 ```
-
-#### 3.
-
-src\main\java\com\App.java
-
+### 3.`src\main\java\com\App.java`
 ```java
 package com;
 
@@ -433,33 +411,21 @@ public class App
         new Hello().helloFromCPP();
     }
 }
+
 ```
-
-#### 4.生成头文件
-
-com_Hello.h
-
+### 4.生成头文件`com_Hello.h`
 ```bash
 cd src/main/java/com
 javac Hello.java -h .
 ```
-
 可以看到生成了`com_Hello.h`和`Hello.class`
- 其中`com_Hello.h`需要`mv`到cpp工程的`src`目录下，`Hello.class`删掉
-
+其中`com_Hello.h`需要`mv`到cpp工程的`src`目录下，`Hello.class`删掉
 ```bash
 mv com_Hello.h ../../../../../cpp_native/src/
 rm Hello.class
 ```
-
-### 2.cpp端，工程名
-
-cpp_native
-
-#### 1.
-
-CMakeLists.txt
-
+## 2.cpp端，工程名`cpp_native`
+### 1.`CMakeLists.txt`
 ```cpp
 cmake_minimum_required(VERSION 3.14)
 project(hello_jni LANGUAGES CXX)
@@ -476,11 +442,7 @@ target_include_directories(hello PRIVATE
     ${JNI_INCLUDE_DIRS}
 )
 ```
-
-#### 2.
-
-CMakePresets.json
-
+### 2.`CMakePresets.json`
 ```json
 {
     "version": 6,
@@ -510,11 +472,7 @@ CMakePresets.json
     ]
 }
 ```
-
-#### 3.
-
-src\com_Hello.h
-
+### 3.`src\com_Hello.h`
 ```cpp
 /* DO NOT EDIT THIS FILE - it is machine generated */
 #include <jni.h>
@@ -537,12 +495,9 @@ JNIEXPORT void JNICALL Java_com_Hello_helloFromCPP
 }
 #endif
 #endif
+
 ```
-
-#### 4.
-
-src\com_Hello.cpp
-
+### 4.`src\com_Hello.cpp`
 ```cpp
 #include <jni.h>
 #include <stdio.h>
@@ -554,44 +509,27 @@ JNIEXPORT void JNICALL Java_com_Hello_helloFromCPP
     printf("%s\n", "im from cpp");
   }
 ```
-
-### 3.编译和调用方式
-
-#### 1.编译cpp端
-
-cpp_native
-
+## 3.编译和调用方式
+### 1.编译cpp端`cpp_native`
 ```bash
 cmake --preset mingw
 cmake --build --preset mingwbuild
 ```
-
 编译后可以看到如下输出，`libhello.dll`已被生成
-
 ```txt
 [ 50%] Building CXX object CMakeFiles/hello.dir/src/com_Hello.cpp.obj
 [100%] Linking CXX shared library libhello.dll
 [100%] Built target hello
 ```
-
-#### 2.将
-
-libhello.dll
-
-复制到java工程的根目录
-
+### 2.将`libhello.dll`复制到java工程的根目录
 ```bash
 cp cpp_native/build/mingw/libhello.dll java_call_cpp/
 ```
-
-#### 3.编译java工程
-
+### 3.编译java工程
 ```bash
 mvn package
 ```
-
-#### 4.运行java工程，调用dll
-
+### 4.运行java工程，调用dll
 ```bash
 $ java -jar target/java_call_cpp-1.0-SNAPSHOT.jar 
 Hello World!

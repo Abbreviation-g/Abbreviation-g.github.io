@@ -9,19 +9,10 @@ source: "csdn"
 sourceUrl: "https://blog.csdn.net/ASDQWE09876/article/details/163360303"
 ---
 
-# ctype，python通过ctype调用c/c++的dll动态库
-参考文档[ctypes — Python 的外部函数库](https://docs.python.org/zh-cn/3.10/library/ctypes.htm)
-
-## 1.准备dll
-
-### 1.cpp端，工程名
-
-cpp_native
-
-#### 1.
-
-CMakeLists.txt
-
+参考文档[ctypes --- Python 的外部函数库](https://docs.python.org/zh-cn/3.10/library/ctypes.htm)
+# 1.准备dll
+## 1.cpp端，工程名`cpp_native`
+### 1.`CMakeLists.txt`
 ```cpp
 cmake_minimum_required(VERSION 3.14)
 project(cpp_native_sort_int_arr LANGUAGES CXX)
@@ -32,12 +23,9 @@ set(CUR_TARGET_NAME ${PROJECT_NAME})
 add_library(${CUR_TARGET_NAME} SHARED
     src/sort_int_arr.cpp
 )
+
 ```
-
-#### 2.
-
-CMakePresets.json
-
+### 2.`CMakePresets.json`
 ```json
 {
     "version": 6,
@@ -67,11 +55,7 @@ CMakePresets.json
     ]
 }
 ```
-
-#### 3.
-
-src\sort_int_arr.h
-
+### 3.`src\sort_int_arr.h`
 ```cpp
 #ifndef SORT_INT_ARR_H
 #define SORT_INT_ARR_H
@@ -91,12 +75,9 @@ void selection_sort(int* values, int length);
 #endif
 
 #endif
+
 ```
-
-#### 4.
-
-src\sort_int_arr.cpp
-
+### 4.`src\sort_int_arr.cpp`
 ```cpp
 #include "sort_int_arr.h"
 
@@ -127,29 +108,22 @@ void selection_sort(int* values, int length) {
         }
     }
 }
+
 ```
-
-### 2.编译cpp端
-
-cpp_native
-
+## 2.编译cpp端`cpp_native`
 ```bash
 cmake --preset mingw
 cmake --build --preset mingwbuild
 ```
-
 编译后可以看到如下输出，`libcpp_native_sort_int_arr.dll`已被生成
-
 ```txt
 [ 50%] Building CXX object CMakeFiles/cpp_native_sort_int_arr.dir/src/sort_int_arr.cpp.obj
 [100%] Linking CXX shared library libcpp_native_sort_int_arr.dll
 [100%] Built target cpp_native_sort_int_arr
 ```
 
-## 2.python端
-
+# 2.python端
 创建一个`test_sort_dll.py`，将dll复制到该py的同级目录下
-
 ```python
 from _ctypes import CFuncPtr
 import os
@@ -162,6 +136,7 @@ DLL_PATH: str = os.path.join(os.path.dirname(
 # 1 加载dll
 def load_dll(dllPath: str) -> CDLL:
     return ctypes.CDLL(dllPath)
+
 
 # 2 获取c语言的排序函数
 def get_sort_func(func_name: str, dll: CDLL) -> CFuncPtr:
@@ -183,10 +158,12 @@ def python_list_to_c_arr(data: List[int]) -> ctypes.Array:
     array = array_type(*data)
     return array
 
+
 # 3.2 将 c语言的 int 数组转换为 Python list
 def c_arr_to_python_list(c_array: ctypes.Array, length: int) -> List[int]:
     # 将 ctypes int 数组转换为 Python list。
     return [c_array[i] for i in range(length)]
+
 
 if __name__ == "__main__":
     dll: CDLL = load_dll(DLL_PATH)
@@ -218,4 +195,5 @@ if __name__ == "__main__":
         c_array: ctypes.Array = python_list_to_c_arr(test_case)
         selection_sort(c_array, length)
         print("排序后", c_arr_to_python_list(c_array, length))
+
 ```

@@ -9,37 +9,24 @@ source: "csdn"
 sourceUrl: "https://blog.csdn.net/ASDQWE09876/article/details/164373045"
 ---
 
-# 为vscode配置clang-format作为代码格式化工具
-## 1.安装插件
-
+# 1.安装插件
 Name: Clang-Format
- Id: xaver.clang-format
- Description: Use Clang-Format in Visual Studio Code
- Version: 1.9.0
- Publisher: Xaver Hellauer
- VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=xaver.clang-format
-
-## 2.配置
-
-settings.json
-
+Id: xaver.clang-format
+Description: Use Clang-Format in Visual Studio Code
+Version: 1.9.0
+Publisher: Xaver Hellauer
+VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=xaver.clang-format
+# 2.配置`settings.json`
 ```json
     "C_Cpp.formatting": "clangFormat",
     "clang-format.executable": "C:/sw/clang+llvm-22.1.0-x86_64-pc-windows-msvc/bin/clang-format.exe"
 ```
-
 > 1. C_Cpp.formatting是配置clangFormat作为格式化插件
 > 2. clang-format.executable配置clang-format的可执行程序路径
 
-## 3.在项目根目录下新建
-
-.clang-format
-
-文件
-
+# 3.在项目根目录下新建`.clang-format`文件
 [官方文档](https://clang.llvm.org/docs/ClangFormat.html)
- [clang-format各个选项的含义](https://clang.llvm.org/docs/ClangFormatStyleOptions.html)
-
+[clang-format各个选项的含义](https://clang.llvm.org/docs/ClangFormatStyleOptions.html)
 ```cpp
 Language:        Cpp
 # BasedOnStyle:  Google
@@ -195,4 +182,5 @@ StatementMacros:
   - QT_REQUIRE_VERSION
 TabWidth:        4
 UseTab:          Never
+
 ```
