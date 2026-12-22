@@ -4,7 +4,7 @@ const repository = "Abbreviation-g/Abbreviation-g.github.io";
 const apiRoot = "https://api.github.com/repos/" + repository;
 const rawRoot = "https://raw.githubusercontent.com/" + repository + "/main/";
 const one = function (selector) { return document.querySelector(selector); };
-let posts = [], category = "全部", query = "", editing = null, activePost = null, token = "", toastTimer;
+let posts = [], group = "全部", category = "全部", query = "", editing = null, activePost = null, token = "", toastTimer;
 
 function esc(value) {
   return String(value == null ? "" : value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -18,6 +18,9 @@ function normalize(post) {
     date:String(post.date || ""), category:String(post.category || "随笔"),
     tags:Array.isArray(post.tags) ? post.tags.map(String) : [], excerpt:String(post.excerpt || ""),
     content:String(post.content || ""), source:String(post.source || "site"), sourceUrl:String(post.sourceUrl || "") };
+}
+function articleGroup(post) {
+  return String(post.path || "").indexOf("articles/cpp-feature-guides/") === 0 ? "cpp_feature_guides" : "csdn";
 }
 function parseValue(value) {
   const raw = value.trim();
@@ -58,27 +61,39 @@ function frontMatter(post) {
     "---", "", post.content.trim(), ""].join("\n");
 }
 function render() {
-  const cats = ["全部"].concat(Array.from(new Set(posts.map(function (post) { return post.category; }))).sort());
-  one("#categoryFilters").innerHTML = cats.map(function (item) {
+  const groups = ["全部", "cpp_feature_guides", "csdn"];
+  const groupPosts = group === "全部" ? posts : posts.filter(function (post) { return articleGroup(post) === group; });
+  const cats = ["全部"].concat(Array.from(new Set(groupPosts.map(function (post) { return post.category; }))).sort());
+  one("#categoryFilters").innerHTML = '<div class="filter-group" aria-label="文章大类">' + groups.map(function (item) {
+    return '<button class="filter' + (group === item ? " active" : "") + '" data-group-filter="' + esc(item) + '" type="button">' + esc(item) + "</button>";
+  }).join("") + '</div><div class="filter-group filter-subgroups" aria-label="文章小类">' + cats.map(function (item) {
     return '<button class="filter' + (category === item ? " active" : "") + '" data-filter="' + esc(item) + '" type="button">' + esc(item) + "</button>";
-  }).join("");
+  }).join("") + "</div>";
+  one("#categoryFilters").querySelectorAll("[data-group-filter]").forEach(function (button) {
+    button.addEventListener("click", function () { group = button.dataset.groupFilter; category = "全部"; render(); });
+  });
   one("#categoryFilters").querySelectorAll("[data-filter]").forEach(function (button) {
     button.addEventListener("click", function () { category = button.dataset.filter; render(); });
   });
   const counts = new Map();
   posts.forEach(function (post) { counts.set(post.category, (counts.get(post.category) || 0) + 1); });
-  one("#categoryStats").innerHTML = Array.from(counts.entries()).sort(function (a,b) { return b[1] - a[1]; }).map(function (pair) {
-    return '<li><button data-side="' + esc(pair[0]) + '" type="button"><span>' + esc(pair[0]) + "</span><span>" + pair[1] + "</span></button></li>";
+  one("#categoryStats").innerHTML = groups.slice(1).map(function (groupName) {
+    const groupCount = posts.filter(function (post) { return articleGroup(post) === groupName; }).length;
+    const items = Array.from(counts.entries()).filter(function (pair) { return posts.some(function (post) { return articleGroup(post) === groupName && post.category === pair[0]; }); }).sort(function (a,b) { return b[1] - a[1]; });
+    return '<li class="category-group-label"><span>' + esc(groupName) + '</span><span>' + groupCount + '</span></li>' + items.map(function (pair) {
+      return '<li><button data-side="' + esc(pair[0]) + '" data-side-group="' + esc(groupName) + '" type="button"><span>' + esc(pair[0]) + "</span><span>" + pair[1] + "</span></button></li>";
+    }).join("");
   }).join("");
   one("#categoryStats").querySelectorAll("[data-side]").forEach(function (button) {
-    button.addEventListener("click", function () { category = button.dataset.side; render(); one("#articles").scrollIntoView({behavior:"smooth"}); });
+    button.addEventListener("click", function () { group = button.dataset.sideGroup; category = button.dataset.side; render(); one("#articles").scrollIntoView({behavior:"smooth"}); });
   });
   one("#importedCount").textContent = String(posts.filter(function (post) { return post.source === "csdn"; }).length);
   const q = query.trim().toLowerCase();
   const list = posts.filter(function (post) {
+    const groupOk = group === "全部" || articleGroup(post) === group;
     const categoryOk = category === "全部" || post.category === category;
     const text = [post.title,post.excerpt,post.category,post.tags.join(" "),post.content].join(" ").toLowerCase();
-    return categoryOk && (!q || text.includes(q));
+    return groupOk && categoryOk && (!q || text.includes(q));
   }).sort(function (a,b) { return b.date.localeCompare(a.date); });
   one("#postList").innerHTML = list.map(function (post) {
     const tags = post.tags.slice(0,3).map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("");
