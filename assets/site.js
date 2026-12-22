@@ -91,50 +91,10 @@ function render() {
     button.addEventListener("click", function () { const post = posts.find(function (item) { return item.id === button.dataset.id; }); if (post) openReader(post); });
   });
 }
-function inlineMarkdown(source) {
-  let value = esc(source);
-  value = value.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
-  value = value.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)/g, '<img src="$2" alt="$1" loading="lazy">');
-  value = value.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-  value = value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  value = value.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-  return value;
-}
 function renderMarkdown(source) {
-  const lines = String(source).replace(/\r\n?/g, "\n").split("\n");
-  let html = "", paragraph = [], list = "", code = false, codeLines = [];
-  function closeList() { if (list) { html += "</" + list + ">"; list = ""; } }
-  function flushParagraph() {
-    if (paragraph.length) { html += "<p>" + inlineMarkdown(paragraph.join(" ")) + "</p>"; paragraph = []; }
-  }
-  lines.forEach(function (line) {
-    if (/^\s*\x60{3}/.test(line)) {
-      flushParagraph(); closeList();
-      if (code) { html += "<pre><code>" + esc(codeLines.join("\n")) + "</code></pre>"; codeLines = []; code = false; }
-      else code = true;
-      return;
-    }
-    if (code) { codeLines.push(line); return; }
-    if (!line.trim()) { flushParagraph(); closeList(); return; }
-    const heading = line.match(/^(#{1,4})\s+(.+)$/);
-    if (heading) { flushParagraph(); closeList(); const level = Math.min(5, heading[1].length + 1); html += "<h" + level + ">" + inlineMarkdown(heading[2]) + "</h" + level + ">"; return; }
-    if (/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)) { flushParagraph(); closeList(); html += "<hr>"; return; }
-    const quote = line.match(/^>\s?(.*)$/);
-    if (quote) { flushParagraph(); closeList(); html += "<blockquote><p>" + inlineMarkdown(quote[1]) + "</p></blockquote>"; return; }
-    const item = line.match(/^\s*(?:([-*+])|(\d+)\.)\s+(.+)$/);
-    if (item) {
-      flushParagraph();
-      const type = item[2] ? "ol" : "ul";
-      if (list && list !== type) closeList();
-      if (!list) { list = type; html += "<" + list + ">"; }
-      html += "<li>" + inlineMarkdown(item[3]) + "</li>";
-      return;
-    }
-    closeList(); paragraph.push(line);
-  });
-  flushParagraph(); closeList();
-  if (code) html += "<pre><code>" + esc(codeLines.join("\n")) + "</code></pre>";
-  return html;
+  if (!window.marked || !window.DOMPurify) return '<pre class="markdown-error">Markdown 渲染组件加载失败，请刷新页面重试。</pre>';
+  const html = window.marked.parse(String(source), {gfm:true, breaks:false});
+  return window.DOMPurify.sanitize(html, {ADD_ATTR:["target","rel","loading"]});
 }
 function openReader(post) {
   activePost = post;
@@ -142,6 +102,16 @@ function openReader(post) {
   const body = post.content.trim() ? '<div class="reader-body">' + renderMarkdown(post.content) + "</div>" : '<div class="reader-note">这篇文章还没有正文，可以使用“编辑这篇文章”补充 Markdown 内容。</div>';
   one("#readerContent").innerHTML = '<div class="reader-meta"><span class="reader-category">' + esc(post.category) + "</span><span>" + dateLabel(post.date) + '</span></div><h2 id="readerTitle">' + esc(post.title) + "</h2>" + (post.excerpt && !post.content.includes(post.excerpt) ? '<div class="reader-excerpt">' + esc(post.excerpt) + "</div>" : "") + body + '<div class="reader-actions">' + source + '<button class="button outline" id="editCurrent" type="button">编辑这篇文章</button></div>';
   one("#readerModal").hidden = false;
+  one("#readerModal").querySelectorAll(".reader-body pre").forEach(function (pre) {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "copy-code"; button.textContent = "复制代码";
+    button.addEventListener("click", async function () {
+      try { await navigator.clipboard.writeText(pre.querySelector("code")?.innerText || pre.innerText); button.textContent = "已复制"; }
+      catch (error) { button.textContent = "复制失败"; }
+      setTimeout(function () { button.textContent = "复制代码"; }, 1600);
+    });
+    pre.appendChild(button);
+  });
   history.replaceState(null,"","#" + encodeURIComponent(post.id));
   one("#editCurrent").addEventListener("click",function () { closeReader(false); openEditor(post); });
 }
