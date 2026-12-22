@@ -246,6 +246,13 @@ async function save(event) {
   }
 }
 async function loadArticles() {
+  if (location.protocol === "file:" && window.LOCAL_ARTICLES) {
+    posts = Object.keys(window.LOCAL_ARTICLES).map(function (path) {
+      return parseArticle(path, window.LOCAL_ARTICLES[path]);
+    }).sort(function (a,b) { return b.date.localeCompare(a.date); });
+    render();
+    return;
+  }
   const indexResponse = await fetch(new URL("articles/index.json", document.baseURI), {cache:"no-store"});
   if (!indexResponse.ok) throw new Error("index");
   const manifest = await indexResponse.json();
@@ -285,7 +292,7 @@ function setup() {
   one("#disconnectButton").addEventListener("click",function () { token = ""; setConnected(false); message("已断开连接。",""); });
   one("#postForm").addEventListener("submit",save);
   one("#searchInput").addEventListener("input",function () { query = this.value; render(); });
-  one("#resetFilters").addEventListener("click",function () { category = "全部"; query = ""; one("#searchInput").value = ""; render(); });
+  one("#resetFilters").addEventListener("click",function () { group = "全部"; category = "全部"; query = ""; one("#searchInput").value = ""; render(); });
   document.querySelectorAll("[data-close-reader]").forEach(function (b) { b.addEventListener("click",function () { closeReader(); }); });
   document.querySelectorAll("[data-close-editor]").forEach(function (b) { b.addEventListener("click",closeEditor); });
   document.addEventListener("keydown",function (event) {
