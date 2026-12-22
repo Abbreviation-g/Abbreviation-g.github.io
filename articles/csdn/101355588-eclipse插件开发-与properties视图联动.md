@@ -2,6 +2,7 @@
 id: "csdn-101355588"
 title: "Eclipse插件开发，与Properties视图联动"
 date: "2019-09-25"
+createdAt: "2019-09-25"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "Eclipse的Properties视图可以显示和编辑对象的属性。在SelectionListener被触发后，Properties视图会自动检测工作台选中的对象是否支持IPropertySource接口，被选中的对象可以直接实现IPropertySource接口或者通过注册适配器工厂IAdapterFactory的方式返回一个IPropertySource对象。以下案例就是以第二种方法实现的..."

@@ -2,6 +2,7 @@
 id: "csdn-163360303"
 title: "ctype，python通过ctype调用c/c++的dll动态库"
 date: "2026-07-31"
+createdAt: "2026-07-31"
 category: "python"
 tags: ["python","c语言","c++","ctype"]
 excerpt: "参考文档。"

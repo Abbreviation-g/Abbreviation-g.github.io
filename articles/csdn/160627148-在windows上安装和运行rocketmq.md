@@ -2,6 +2,7 @@
 id: "csdn-160627148"
 title: "在windows上安装和运行rocketmq"
 date: "2026-04-29"
+createdAt: "2026-04-29"
 category: "windows"
 tags: ["windows","rocketmq"]
 excerpt: "解压到本地，例如本次的解压路径为。"

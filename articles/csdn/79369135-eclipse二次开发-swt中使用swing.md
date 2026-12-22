@@ -2,6 +2,7 @@
 id: "csdn-79369135"
 title: "Eclipse二次开发：SWT中使用Swing"
 date: "2018-02-25"
+createdAt: "2018-02-25"
 category: "Eclipse插件"
 tags: ["Eclipse插件"]
 excerpt: "在SWT出现之前，已经有众多的Swing程序和控件被开发出来，为了充分利用这些现有的资源，SWT需要提供一种在SWT中使用Swing控件的途径。 Swing是通过在AWT的Canvas控件上绘图以显示各种控件的，而AWT的控件与SWT的原理相似，都是直接对应到操作系统的控件资源，因此只要使用SWT模拟出AWT的Canvas，Swing的控件就可以在上面运行。为此，SWT提供了一个org.eclip..."

@@ -2,6 +2,7 @@
 id: "csdn-162668664"
 title: "使用mingw下载器安装配置mingw"
 date: "2026-07-07"
+createdAt: "2026-07-07"
 category: "mingw"
 tags: ["mingw"]
 excerpt: "【代码】使用mingw下载器安装配置mingw。"

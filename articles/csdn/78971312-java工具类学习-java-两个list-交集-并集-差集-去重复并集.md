@@ -2,6 +2,7 @@
 id: "csdn-78971312"
 title: "JAVA工具类学习-java 两个list 交集 并集 差集 去重复并集"
 date: "2018-01-04"
+createdAt: "2018-01-04"
 category: "java"
 tags: ["java","工具类"]
 excerpt: "java学习"

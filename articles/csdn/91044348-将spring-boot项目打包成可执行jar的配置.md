@@ -2,6 +2,7 @@
 id: "csdn-91044348"
 title: "将Spring Boot项目打包成可执行jar的配置"
 date: "2019-06-06"
+createdAt: "2019-06-06"
 category: "Maven"
 tags: ["Maven"]
 excerpt: "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4..."

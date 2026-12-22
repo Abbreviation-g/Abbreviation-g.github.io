@@ -2,6 +2,7 @@
 id: "csdn-162906356"
 title: "使用msys2在windows上安装make"
 date: "2026-07-15"
+createdAt: "2026-07-15"
 category: "windows"
 tags: ["windows","make"]
 excerpt: "MSYS2提供完整的Unix-like开发环境，包含GCC编译器和make工具链。打开MSYS2 UCRT64。偏好Linux式开发体验。需要完整GCC工具链。"

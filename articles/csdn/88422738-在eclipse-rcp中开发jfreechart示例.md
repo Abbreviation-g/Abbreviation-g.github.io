@@ -2,6 +2,7 @@
 id: "csdn-88422738"
 title: "在Eclipse RCP中开发JFreeChart示例"
 date: "2019-03-12"
+createdAt: "2019-03-12"
 category: "Eclipse"
 tags: ["Eclipse","RCP","JfreeChart"]
 excerpt: "转载自：http://www.blogjava.net/sterning/archive/2007/10/16/153302.html 在Eclipse RCP中开发JFreeChart示例RCP，就是Rich Client Platform的缩写，即富客户平台，是Eclipse进化的产物（自3.0版以后出现），是Eclipse组织向用户提供的强大的开放性开发平台，能够使用户方便地创建自己..."

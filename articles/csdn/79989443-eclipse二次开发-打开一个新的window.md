@@ -2,6 +2,7 @@
 id: "csdn-79989443"
 title: "Eclipse二次开发：打开一个新的Window"
 date: "2018-04-18"
+createdAt: "2018-04-18"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "PlatformUI.getWorkbench().openWorkbenchWindow(null);效果如下"

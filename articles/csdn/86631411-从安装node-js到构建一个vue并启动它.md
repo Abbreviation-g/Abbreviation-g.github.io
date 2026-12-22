@@ -2,6 +2,7 @@
 id: "csdn-86631411"
 title: "从安装node js到构建一个vue并启动它"
 date: "2019-01-24"
+createdAt: "2019-01-24"
 category: "CSDN"
 tags: []
 excerpt: "https://www.cnblogs.com/wanglu/p/7062081.html"

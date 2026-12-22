@@ -15,7 +15,7 @@ function dateLabel(value) {
 }
 function normalize(post) {
   return { id:String(post.id || post.path || ""), path:String(post.path || ""), title:String(post.title || ""),
-    date:String(post.date || ""), category:String(post.category || "随笔"),
+    date:String(post.date || post.createdAt || ""), createdAt:String(post.createdAt || post.date || ""), category:String(post.category || "随笔"),
     tags:Array.isArray(post.tags) ? post.tags.map(String) : [], excerpt:String(post.excerpt || ""),
     content:String(post.content || ""), source:String(post.source || "site"), sourceUrl:String(post.sourceUrl || "") };
 }
@@ -45,7 +45,7 @@ function parseArticle(path, source) {
   const standard = filename.match(/^cpp(11|14|17|20|23)_/i);
   const inferredCategory = standard ? "C++" + standard[1] : (path.indexOf("articles/csdn/") === 0 ? "CSDN" : "随笔");
   return normalize({ id:meta.id || path, path:path, title:meta.title || (heading ? heading[1] : filename),
-    date:meta.date || "", category:meta.category || inferredCategory, tags:meta.tags || [],
+    date:meta.date || meta.createdAt || "", createdAt:meta.createdAt || meta.date || "", category:meta.category || inferredCategory, tags:meta.tags || [],
     excerpt:meta.excerpt || "", content:body.trim(), source:meta.source || "site", sourceUrl:meta.sourceUrl || "" });
 }
 function frontMatter(post) {
@@ -53,6 +53,7 @@ function frontMatter(post) {
     "id: " + JSON.stringify(post.id),
     "title: " + JSON.stringify(post.title),
     "date: " + JSON.stringify(post.date),
+    ...(post.source === "csdn" ? ["createdAt: " + JSON.stringify(post.createdAt || post.date)] : []),
     "category: " + JSON.stringify(post.category),
     "tags: " + JSON.stringify(post.tags),
     "excerpt: " + JSON.stringify(post.excerpt),
@@ -94,7 +95,7 @@ function render() {
     const categoryOk = category === "全部" || post.category === category;
     const text = [post.title,post.excerpt,post.category,post.tags.join(" "),post.content].join(" ").toLowerCase();
     return groupOk && categoryOk && (!q || text.includes(q));
-  }).sort(function (a,b) { return b.date.localeCompare(a.date); });
+  }).sort(function (a,b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date) || a.path.localeCompare(b.path); });
   one("#postList").innerHTML = list.map(function (post) {
     const tags = post.tags.slice(0,3).map(function (tag) { return '<span class="tag">' + esc(tag) + "</span>"; }).join("");
     return '<button class="post-card" data-id="' + esc(post.id) + '" type="button"><span class="post-top"><span class="post-category">' + esc(post.category) + '</span><span class="post-date">' + dateLabel(post.date) + "</span></span><strong class=\"post-title\">" + esc(post.title) + '</strong><span class="post-excerpt">' + esc(post.excerpt || "打开文章查看正文与相关链接。") + '</span><span class="post-bottom"><span class="tags">' + tags + '</span><span class="post-arrow">↗</span></span></button>';
@@ -249,7 +250,7 @@ async function loadArticles() {
   if (location.protocol === "file:" && window.LOCAL_ARTICLES) {
     posts = Object.keys(window.LOCAL_ARTICLES).map(function (path) {
       return parseArticle(path, window.LOCAL_ARTICLES[path]);
-    }).sort(function (a,b) { return b.date.localeCompare(a.date); });
+  }).sort(function (a,b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date) || a.path.localeCompare(b.path); });
     render();
     return;
   }

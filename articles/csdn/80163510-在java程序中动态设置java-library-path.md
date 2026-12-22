@@ -2,6 +2,7 @@
 id: "csdn-80163510"
 title: "在java程序中动态设置java.library.path"
 date: "2018-05-02"
+createdAt: "2018-05-02"
 category: "Java"
 tags: ["Java"]
 excerpt: "public static void addLibraryDir(String libraryPath) throws IOException { try { Field field = ClassLoader.class.getDeclaredField(\"usr_paths\"); field.setAccessible..."

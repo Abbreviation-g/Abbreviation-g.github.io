@@ -2,6 +2,7 @@
 id: "csdn-163275371"
 title: "cmake项目配置使用clangd做语法支持"
 date: "2026-07-28"
+createdAt: "2026-07-28"
 category: "cpp"
 tags: ["cpp","clangd"]
 excerpt: "禁用cpp工程默认的intelliSenseEngine。"

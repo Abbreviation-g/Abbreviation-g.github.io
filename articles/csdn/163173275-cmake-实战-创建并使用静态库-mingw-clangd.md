@@ -2,6 +2,7 @@
 id: "csdn-163173275"
 title: "CMake 实战：创建并使用静态库（MinGW + clangd）"
 date: "2026-07-24"
+createdAt: "2026-07-24"
 category: "cpp"
 tags: ["cpp","cmake"]
 excerpt: "安装静态库时的--prefix消费端配置时的.clangd中附加的例如使用同时把.clangdAdd:--fresh很重要：CMake 会缓存找到的包目录。若只修改 preset 或命令行前缀而沿用旧缓存，仍可能加载之前安装的静态库。自定义前缀不需要加入运行时PATH，因为本项目不安装运行时 DLL。"

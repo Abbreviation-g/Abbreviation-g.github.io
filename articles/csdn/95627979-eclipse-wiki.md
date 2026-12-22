@@ -2,6 +2,7 @@
 id: "csdn-95627979"
 title: "eclipse wiki"
 date: "2019-07-12"
+createdAt: "2019-07-12"
 category: "eclipse"
 tags: ["eclipse"]
 excerpt: "https://wiki.eclipse.orgtycho 教程https://www.vogella.com/tutorials/EclipseTycho/article.html#maventycho_overview"

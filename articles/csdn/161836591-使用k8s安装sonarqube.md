@@ -2,6 +2,7 @@
 id: "csdn-161836591"
 title: "使用k8s安装Sonarqube"
 date: "2026-06-09"
+createdAt: "2026-06-09"
 category: "kubernetes"
 tags: ["kubernetes","容器","云原生"]
 excerpt: "pgsql.yaml。"

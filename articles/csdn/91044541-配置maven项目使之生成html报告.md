@@ -2,6 +2,7 @@
 id: "csdn-91044541"
 title: "配置maven项目使之生成html报告"
 date: "2019-06-06"
+createdAt: "2019-06-06"
 category: "Maven"
 tags: ["Maven"]
 excerpt: "<reporting> <plugins> <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-javadoc-plugin</artifactId> <version>2.10.4&lt..."

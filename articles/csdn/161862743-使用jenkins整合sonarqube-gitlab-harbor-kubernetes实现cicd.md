@@ -2,6 +2,7 @@
 id: "csdn-161862743"
 title: "使用Jenkins整合Sonarqube/Gitlab/Harbor/Kubernetes实现CICD"
 date: "2026-06-10"
+createdAt: "2026-06-10"
 category: "jenkins"
 tags: ["jenkins","gitlab","kubernetes"]
 excerpt: "进入工程 http://{gitlab-host}:{gitlab-port}/root/k8s-cicd-demo。修改/etc/containerd/config.toml，在。在Webhooks界面点击Add new webhook按钮。点击左侧菜单Settings > Webhooks。然后再重启containerd。"

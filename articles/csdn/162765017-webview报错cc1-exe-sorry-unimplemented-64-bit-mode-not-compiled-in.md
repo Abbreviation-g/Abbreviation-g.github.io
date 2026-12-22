@@ -2,6 +2,7 @@
 id: "csdn-162765017"
 title: "webview报错cc1.exe: sorry, unimplemented: 64-bit mode not compiled in"
 date: "2026-07-10"
+createdAt: "2026-07-10"
 category: "golang"
 tags: ["golang","go","gcc"]
 excerpt: "GCC编译器版本不是64位的。安装配置mingw-w64。"

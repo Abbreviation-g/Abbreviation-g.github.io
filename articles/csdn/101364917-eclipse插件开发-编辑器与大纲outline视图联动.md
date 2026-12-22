@@ -2,6 +2,7 @@
 id: "csdn-101364917"
 title: "Eclipse插件开发，编辑器与大纲Outline视图联动"
 date: "2019-09-25"
+createdAt: "2019-09-25"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "一，创建ContentOutlinePageprivate class FileTreeContentOutlinePage extends ContentOutlinePage {}二，初始化编辑器时创建OutlinePage，并在适配器方法中返回private FileTreeContentOutlinePage contentOutlinePage;@Override..."

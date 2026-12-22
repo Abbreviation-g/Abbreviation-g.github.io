@@ -2,6 +2,7 @@
 id: "csdn-108262392"
 title: "C语言学习-printf和scanf的执行顺序问题解决"
 date: "2020-08-27"
+createdAt: "2020-08-27"
 category: "c语言"
 tags: ["c语言"]
 excerpt: "#include <stdio.h>#include <stdlib.h>int main(void) { int dogs ; printf(\"How many dog do you have?\\n\"); scanf(\"%d\", &dogs); printf(\"So you have %d dogs. \" , dogs); return EXIT_SUCCESS;}期待执行顺序是，先输出\"How many dog do you have?\\n\"，."

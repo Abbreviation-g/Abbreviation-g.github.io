@@ -2,6 +2,7 @@
 id: "csdn-163718639"
 title: "vscode run task报错"
 date: "2026-08-13"
+createdAt: "2026-08-13"
 category: "vscode"
 tags: ["vscode"]
 excerpt: "我在中配置了默认terminal为pwsh.exe，为了保证中文不乱码，还配置了chcp 65001。"

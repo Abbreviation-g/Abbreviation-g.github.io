@@ -2,6 +2,7 @@
 id: "csdn-163273725"
 title: "cmake install普通用法和进阶"
 date: "2026-07-28"
+createdAt: "2026-07-28"
 category: "cmake"
 tags: ["cmake","cpp"]
 excerpt: "前提准备。"

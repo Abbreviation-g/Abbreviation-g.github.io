@@ -2,6 +2,7 @@
 id: "csdn-144771703"
 title: "CountDownLatch应用举例"
 date: "2024-12-27"
+createdAt: "2024-12-27"
 category: "java"
 tags: ["java"]
 excerpt: "CountDownLatch是juc下的一个多线程锁，下面是jdk对它的定义翻译如下一种同步辅助工具，允许一个或多个线程等待，直到在其他线程中执行的一组操作完成。可以简单地理解为倒计次数锁，只有计数为零时，才能执行之后的代码。"

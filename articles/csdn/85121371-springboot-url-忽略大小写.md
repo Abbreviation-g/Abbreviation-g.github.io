@@ -2,6 +2,7 @@
 id: "csdn-85121371"
 title: "SpringBoot URL 忽略大小写"
 date: "2018-12-20"
+createdAt: "2018-12-20"
 category: "SpringBoot"
 tags: ["SpringBoot"]
 excerpt: "import org.springframework.context.annotation.Configuration;import org.springframework.util.AntPathMatcher;import org.springframework.web.servlet.config.annotation.PathMatchConfigurer;import org.s..."

@@ -2,6 +2,7 @@
 id: "csdn-83989947"
 title: "SpringBoot工程Junit测试类案例"
 date: "2018-11-12"
+createdAt: "2018-11-12"
 category: "SpringBoot"
 tags: ["SpringBoot","Junit"]
 excerpt: "@SpringBootTest@RunWith(SpringRunner.class)public class MongoDBTest2 { @Autowired MongoTemplate template; // @Test public void save() { List&lt;Student&gt; list = new ArrayList&lt;&gt;(); ..."

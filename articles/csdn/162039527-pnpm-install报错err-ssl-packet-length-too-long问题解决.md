@@ -2,6 +2,7 @@
 id: "csdn-162039527"
 title: "pnpm install报错ERR_SSL_PACKET_LENGTH_TOO_LONG问题解决"
 date: "2026-06-16"
+createdAt: "2026-06-16"
 category: "ssl"
 tags: ["ssl","网络协议","网络"]
 excerpt: "作为临时解决方案，你可以在 pnpm 命令中添加 --ssl-strict 参数来禁用严格的 SSL/TLS 验证（注意：这仅适用于调试目的，不应在生产环境中使用）。临时禁用 SSL/TLS 验证（不推荐用于生产环境）"

@@ -2,6 +2,7 @@
 id: "csdn-162543573"
 title: "eclipse lsp4e的安装和使用"
 date: "2026-07-03"
+createdAt: "2026-07-03"
 category: "eclipse"
 tags: ["eclipse","java","ide"]
 excerpt: "参考文档。"

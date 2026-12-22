@@ -2,6 +2,7 @@
 id: "csdn-162460926"
 title: "codex通过ssh打开remote project"
 date: "2026-06-30"
+createdAt: "2026-06-30"
 category: "ssh"
 tags: ["ssh","运维"]
 excerpt: "codex login --device-auth"

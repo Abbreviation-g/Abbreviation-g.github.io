@@ -2,6 +2,7 @@
 id: "csdn-112830459"
 title: "java处理unicode不可打印字符"
 date: "2021-01-19"
+createdAt: "2021-01-19"
 category: "正则表达式"
 tags: ["正则表达式","字符串"]
 excerpt: "方法一找到特殊字符对应的unicode编码，直接替换字符串即可line = line.replace(String.valueOf((char)61557), \"\");line = line.replace(String.valueOf((char)61656), \"\");line = line.replace(String.valueOf((char)61550), \"\");line = line.replace(String.valueOf((char)61599), \"\");line ="

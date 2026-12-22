@@ -2,6 +2,7 @@
 id: "csdn-110873956"
 title: "eclipse 安装cef地址"
 date: "2020-12-08"
+createdAt: "2020-12-08"
 category: "eclipse"
 tags: ["eclipse"]
 excerpt: "打开eclipsehelp->install new software点击Add按钮，将 https://equo-chromium-swt.ams3.digitaloceanspaces.com/rls/repository 地址输入到location地址栏，点击Add"

@@ -2,6 +2,7 @@
 id: "csdn-79989606"
 title: "Eclipse二次开发：打开web 浏览器"
 date: "2018-04-18"
+createdAt: "2018-04-18"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "try { IWorkbenchBrowserSupport workbenchBrowserSupport = PlatformUI.getWorkbench().getBrowserSupport(); IWebBrowser webBrowser = workbenchBrowserSupport.createBrowser(IWorkbenchBrowserSupport...."

@@ -2,6 +2,7 @@
 id: "csdn-161318696"
 title: "pip install出现报错ERROR: Cannot set --home and --prefix together"
 date: "2026-05-22"
+createdAt: "2026-05-22"
 category: "pip"
 tags: ["pip","python","开发语言"]
 excerpt: "出现原因是环境变量中配置了PIP_TARGET。"

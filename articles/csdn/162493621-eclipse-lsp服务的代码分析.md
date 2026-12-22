@@ -2,6 +2,7 @@
 id: "csdn-162493621"
 title: "Eclipse LSP服务的代码分析"
 date: "2026-07-01"
+createdAt: "2026-07-01"
 category: "eclipse"
 tags: ["eclipse","里氏替换原则","java"]
 excerpt: "LanguageServerWrapper.start()方法会调用lspStreamProvider.start()，lspStreamProvider.start()会读取cdt-clangd插件配置的clangd路径和clangd的启动参数，然后启动一个Process。为了往Process的标准输入里面写入一个json对象，创建了一个StreamMessageConsumer对象，该对象的作用是将RequestMessage写入到Process的标准输入。处理获取的message对象。"

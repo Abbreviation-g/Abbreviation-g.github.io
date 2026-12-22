@@ -2,6 +2,7 @@
 id: "csdn-162554120"
 title: "eclipse插件实现cmake代码高亮"
 date: "2026-07-03"
+createdAt: "2026-07-03"
 category: "eclipse"
 tags: ["eclipse","java","lsp","lsp4e"]
 excerpt: "插件id为local.cmake.editor。"

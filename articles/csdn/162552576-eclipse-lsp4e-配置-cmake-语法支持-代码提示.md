@@ -2,6 +2,7 @@
 id: "csdn-162552576"
 title: "Eclipse LSP4E 配置 CMake 语法支持(代码提示)"
 date: "2026-07-03"
+createdAt: "2026-07-03"
 category: "eclipse"
 tags: ["eclipse","java","ide","lsp","lsp4e"]
 excerpt: "Eclipse LSP4E 配置 CMake 语法支持(代码提示)"

@@ -2,6 +2,7 @@
 id: "csdn-162731486"
 title: "使用vscode创建cmake项目"
 date: "2026-07-09"
+createdAt: "2026-07-09"
 category: "vscode"
 tags: ["vscode","ide","编辑器"]
 excerpt: "配置好CMakeLists.txt之后可以使用cmake插件执行一遍以确保cmake无误。"

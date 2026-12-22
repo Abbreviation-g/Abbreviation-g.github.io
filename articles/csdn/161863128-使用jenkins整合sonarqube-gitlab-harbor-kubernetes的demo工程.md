@@ -2,6 +2,7 @@
 id: "csdn-161863128"
 title: "使用Jenkins整合Sonarqube/Gitlab/Harbor/Kubernetes的Demo工程"
 date: "2026-06-10"
+createdAt: "2026-06-10"
 category: "jenkins"
 tags: ["jenkins","gitlab","kubernetes"]
 excerpt: "登录GitLab，点击用户图标 > Preferences > Access > SSH Keys > Add new key将id_rsa.pub的内容输入到Key输入框，点击Add key。"

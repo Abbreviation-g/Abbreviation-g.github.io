@@ -2,6 +2,7 @@
 id: "csdn-157261081"
 title: "java发送http请求出现SSL证书错误的解决方法"
 date: "2026-01-22"
+createdAt: "2026-01-22"
 category: "java"
 tags: ["java","http","ssl"]
 excerpt: "解决方法，自定义一个HostnameVerifier。然后修改SSLSocketFactory。然后修改SSLSocketFactory。"

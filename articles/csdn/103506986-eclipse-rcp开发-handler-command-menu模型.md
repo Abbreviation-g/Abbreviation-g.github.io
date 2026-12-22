@@ -2,6 +2,7 @@
 id: "csdn-103506986"
 title: "Eclipse RCP开发-handler command menu模型"
 date: "2019-12-12"
+createdAt: "2019-12-12"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "HandledContributionItem.updateItemEnablement()org.eclipse.e4.ui.workbench.renderers.swt.ToolBarManagerRenderer"

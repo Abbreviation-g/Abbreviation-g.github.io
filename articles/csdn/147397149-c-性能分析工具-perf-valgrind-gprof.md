@@ -2,6 +2,7 @@
 id: "csdn-147397149"
 title: "C++性能分析工具,perf, valgrind,gprof"
 date: "2025-04-21"
+createdAt: "2025-04-21"
 category: "c++"
 tags: ["c++","开发语言"]
 excerpt: "C++性能分析工具,perf, valgrind,gprof"

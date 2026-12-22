@@ -2,6 +2,7 @@
 id: "csdn-157394804"
 title: "k8s 创建 serviceAccount 并配置自定义ClusterRole 再授权用于 api-server 访问"
 date: "2026-01-26"
+createdAt: "2026-01-26"
 category: "kubernetes"
 tags: ["kubernetes","容器","云原生"]
 excerpt: "【代码】k8s 创建 serviceAccount 并配置自定义ClusterRole 再授权用于 api-server 访问。"

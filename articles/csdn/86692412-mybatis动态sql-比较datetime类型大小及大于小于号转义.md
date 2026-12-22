@@ -2,6 +2,7 @@
 id: "csdn-86692412"
 title: "Mybatis动态sql，比较datetime类型大小及大于小于号转义"
 date: "2019-01-29"
+createdAt: "2019-01-29"
 category: "Mybatis"
 tags: ["Mybatis","Mysql"]
 excerpt: "<select id=\"fuzzySearchUserid\" parameterType=\"String\" resultType=\"com.joshvm.commons.bean.mysql.User\"> SELECT * FROM user <where> <if test=\"username!=null\"> user..."

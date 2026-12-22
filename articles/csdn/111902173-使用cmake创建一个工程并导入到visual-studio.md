@@ -2,6 +2,7 @@
 id: "csdn-111902173"
 title: "使用cmake创建一个工程并导入到Visual Studio"
 date: "2020-12-29"
+createdAt: "2020-12-29"
 category: "cmake"
 tags: ["cmake","c++","visual studio"]
 excerpt: "使用cmake创建一个工程并导入到Visual Studio1 准备文件创建一个demo_project文件夹在demo_project文件夹下创建main.cpp和io.cpp源文件main.cpp#include <iostream>int main(void){ std::cout << \"Hello World!\\n\" << std::endl; return 0;}io.cppint function(){ retu"

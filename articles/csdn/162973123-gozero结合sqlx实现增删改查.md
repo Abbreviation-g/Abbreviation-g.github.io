@@ -2,6 +2,7 @@
 id: "csdn-162973123"
 title: "gozero结合sqlx实现增删改查"
 date: "2026-07-17"
+createdAt: "2026-07-17"
 category: "golang"
 tags: ["golang","go","gozero","sqlx"]
 excerpt: "go-zero 使用 goctl 从 DDL 生成类型安全、零反射的数据访问代码。生成的 model 透明处理连接池、缓存、指标和链路追踪。"

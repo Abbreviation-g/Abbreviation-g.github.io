@@ -2,6 +2,7 @@
 id: "csdn-79282266"
 title: "Maven工程@EnableTransactionManagement cannot be resolved to a type"
 date: "2018-02-07"
+createdAt: "2018-02-07"
 category: "Java"
 tags: ["Java"]
 excerpt: "Maven工程报错如下The import org.springframework.transaction.annotation.EnableTransactionManagement cannot be resolved修改方法将spring version从4.1.6.RELEASE降为4.0.6.RELEASE"

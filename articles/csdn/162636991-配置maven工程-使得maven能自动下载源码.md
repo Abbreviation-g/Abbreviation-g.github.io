@@ -2,6 +2,7 @@
 id: "csdn-162636991"
 title: "配置maven工程，使得maven能自动下载源码"
 date: "2026-07-06"
+createdAt: "2026-07-06"
 category: "maven"
 tags: ["maven","java"]
 excerpt: "【代码】配置maven工程，使得maven能自动下载源码。"

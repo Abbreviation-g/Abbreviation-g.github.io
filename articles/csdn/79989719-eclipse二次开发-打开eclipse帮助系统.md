@@ -2,6 +2,7 @@
 id: "csdn-79989719"
 title: "Eclipse二次开发：打开Eclipse帮助系统"
 date: "2018-04-18"
+createdAt: "2018-04-18"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "BusyIndicator.showWhile(null, new Runnable() { @Override public void run() { PlatformUI.getWorkbench().getHelpSystem().displayHelpResource(\"https://cn.bing.com/search?q=rcp+get+default+image..."

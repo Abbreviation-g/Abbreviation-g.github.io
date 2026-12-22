@@ -2,6 +2,7 @@
 id: "csdn-162971481"
 title: "go-zero中集成gorm实现增删改查"
 date: "2026-07-17"
+createdAt: "2026-07-17"
 category: "golang"
 tags: ["golang","gozero","gorm"]
 excerpt: "gozero结合gorm"

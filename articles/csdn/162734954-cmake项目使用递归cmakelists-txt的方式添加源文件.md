@@ -2,6 +2,7 @@
 id: "csdn-162734954"
 title: "cmake项目使用递归CmakeLists.txt的方式添加源文件"
 date: "2026-07-09"
+createdAt: "2026-07-09"
 category: "c++"
 tags: ["c++","算法","开发语言"]
 excerpt: "一般情况下要添加多个源文件用于编译，需要手动添加，例如每次添加源文件都得修改根目录的CMakeLists.txt，这样很麻烦且不利于多人协作，为了解决这个问题可以在每一个源文件目录下添加一个CMakeLists.txt文件来解决。"

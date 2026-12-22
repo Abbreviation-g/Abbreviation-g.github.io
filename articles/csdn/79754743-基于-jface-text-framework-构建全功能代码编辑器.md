@@ -2,6 +2,7 @@
 id: "csdn-79754743"
 title: "基于 JFace Text Framework 构建全功能代码编辑器"
 date: "2018-03-30"
+createdAt: "2018-03-30"
 category: "Eclipse"
 tags: ["Eclipse"]
 excerpt: "转载自https://www.ibm.com/developerworks/cn/opensource/os-cn-ecljtf4/Content AssistantContent Assistant（内容提示）可以帮助程序员快速的完成代码，并且还有代码自动补全的附加功能。这对于一个代码编辑器来说是至关重要的，也是不少人喜欢用 IDE 编写代码的原因之一。但是这个功能背后却不是那么简单的，我们先来..."

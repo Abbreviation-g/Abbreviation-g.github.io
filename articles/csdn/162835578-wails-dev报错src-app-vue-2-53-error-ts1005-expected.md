@@ -2,6 +2,7 @@
 id: "csdn-162835578"
 title: "wails dev报错src/App.vue(2,53): error TS1005: ‘；‘ expected."
 date: "2026-07-13"
+createdAt: "2026-07-13"
 category: "vue.js"
 tags: ["vue.js","golang","wails"]
 excerpt: "wails初始化的项目报错，初始化之后的如下importfrom</</#logodisplay;width;height;margin;padding;;;;;"

@@ -2,6 +2,7 @@
 id: "csdn-163244694"
 title: "在visual studio中创建和使用静态库"
 date: "2026-07-27"
+createdAt: "2026-07-27"
 category: "visual studio"
 tags: ["visual studio","cpp","静态库"]
 excerpt: "打开visual studio，在搜索框中输入静态库点击下一步，输入项目名称，点击确定，这里我输入的静态库名称是my_sort_static_lib。"

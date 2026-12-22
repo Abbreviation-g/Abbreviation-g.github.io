@@ -2,6 +2,7 @@
 id: "csdn-161318804"
 title: "以源码方式使用pip install安装时报错ModuleNotFoundError: No module named ‘tomli‘"
 date: "2026-05-22"
+createdAt: "2026-05-22"
 category: "pip"
 tags: ["pip","python","android"]
 excerpt: "但 pyproject.toml 的 [build-system].requires 里只有 setuptools 和 wheel。所以 pip install . --user 的隔离构建环境中没有 tomli，导致失败。将 tomli 添加到 [build-system].requires。现在构建时会先安装 tomli，setup.py 就能正常运行。setup.py 在执行时直接 import tomli。"

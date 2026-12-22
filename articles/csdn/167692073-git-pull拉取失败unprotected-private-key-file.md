@@ -2,6 +2,7 @@
 id: "csdn-167692073"
 title: "git pull拉取失败UNPROTECTED PRIVATE KEY FILE"
 date: "2026-10-12"
+createdAt: "2026-10-12"
 category: "git"
 tags: ["git"]
 excerpt: "修复 SSH 权限：~/.ssh 已设为 700，id_rsa 已设为 600。SSH 密钥认证测试通过，GitLab 已识别你的账号。"

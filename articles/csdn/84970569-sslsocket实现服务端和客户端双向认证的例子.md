@@ -2,6 +2,7 @@
 id: "csdn-84970569"
 title: "SSLSocket实现服务端和客户端双向认证的例子"
 date: "2018-12-12"
+createdAt: "2018-12-12"
 category: "Socket"
 tags: ["Socket","SSL"]
 excerpt: "首先创建服务器端私有密钥和公共密钥1, keytool -genkey -alias serverkey -keystore kserver.ks 密码: serverpass2, keytool -export -alias serverkey -keystore kserver.ks -file server.crt3, keytool -import -alias server..."

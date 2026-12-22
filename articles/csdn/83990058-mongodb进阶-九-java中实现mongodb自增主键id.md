@@ -2,6 +2,7 @@
 id: "csdn-83990058"
 title: "MongoDB进阶（九）Java中实现MongoDB自增主键ID"
 date: "2018-11-12"
+createdAt: "2018-11-12"
 category: "SpringBoot"
 tags: ["SpringBoot","MongoDB"]
 excerpt: "1.了解MongoDB的ObjectId MongoDB的文档固定是使用“_id”作为主键的，它可以是任何类型的，默认是个ObjectId对象（在Java中则表现为字符串），那么为什么MongoDB没有采用其他比较常规的做法（比如MySql的自增主键），而是采用了ObjectId的形式来实现？别着急，咱们看看ObjectId的生成方式便可知悉。 ObjectId使..."

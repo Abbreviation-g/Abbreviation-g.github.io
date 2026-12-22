@@ -2,6 +2,7 @@
 id: "csdn-161226286"
 title: "将python项目打包成pip模块时解决pip install报错UnicodeDecodeError: ‘gbk‘ codec can‘t decode byte 0x8e ..."
 date: "2026-05-19"
+createdAt: "2026-05-19"
 category: "python"
 tags: ["python","pip","开发语言"]
 excerpt: "用 Path.read_text(encoding=“utf-8”) 读取 README。setup.py有如下代码。"

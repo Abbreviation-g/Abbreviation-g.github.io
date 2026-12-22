@@ -2,6 +2,7 @@
 id: "csdn-162879003"
 title: "vscode接入deepseek实现inline suggestions"
 date: "2026-07-14"
+createdAt: "2026-07-14"
 category: "vscode"
 tags: ["vscode","编辑器"]
 excerpt: "【代码】vscode接入deepseek实现inline suggestions。"

@@ -2,6 +2,7 @@
 id: "csdn-85049680"
 title: "android客户端使用ssl连接mqtt服务器（单向认证）"
 date: "2018-12-17"
+createdAt: "2018-12-17"
 category: "mqtt"
 tags: ["mqtt","ssl"]
 excerpt: "单向认证，客户端可以含证书也可以不含证书一、包含证书方式1，由于android需要bks格式证书，所以我们需要先生成。 1.1 拿到服务端证书 1.2 下载 bcprov-ext-jdkxxx.jar，把jar放入C:\\Program Files\\Java\\jre1.8.0_131\\lib\\ext 官网地址：http://www.bouncycastle.o..."

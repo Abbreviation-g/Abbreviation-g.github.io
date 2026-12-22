@@ -2,6 +2,7 @@
 id: "csdn-91540710"
 title: "eclipse手动添加本地jar包到本地maven仓库"
 date: "2019-06-12"
+createdAt: "2019-06-12"
 category: "Maven"
 tags: ["Maven"]
 excerpt: "在使用maven进行构建项目时，有时候中央仓库不包含所需的jar包，就需要下载到本地后手动添加到本地仓库中。这里介绍下利用eclipse进行本地jar安装到maven本地仓库。在Eclipse项目中点击右键，选择import，如图：选中Maven下的Install or deply an artifact to a Maven reposeitory，然后点击Next按钮。如下图：这里安装..."

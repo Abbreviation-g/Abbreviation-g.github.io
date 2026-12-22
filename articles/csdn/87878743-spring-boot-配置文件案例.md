@@ -2,6 +2,7 @@
 id: "csdn-87878743"
 title: "spring boot 配置文件案例"
 date: "2019-02-22"
+createdAt: "2019-02-22"
 category: "Spring Boot"
 tags: ["Spring Boot"]
 excerpt: "转自 https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html详解见 https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.h..."

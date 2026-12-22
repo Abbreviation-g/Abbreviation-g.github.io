@@ -2,6 +2,7 @@
 id: "csdn-161041100"
 title: "解决git报错 filename too long"
 date: "2026-05-13"
+createdAt: "2026-05-13"
 category: "git"
 tags: ["git"]
 excerpt: "在 Windows 系统下使用 Git 时，执行 git checkout 操作可能会遇到 “Filename too long” 错误。这通常是由于 Windows 对文件路径长度的限制（默认 260 字符）导致的。本文将系统梳理该问题的解决方案及技术要点。"

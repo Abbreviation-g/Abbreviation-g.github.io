@@ -2,6 +2,7 @@
 id: "csdn-161678199"
 title: "在ubuntu上使用apt方式安装gitlab"
 date: "2026-06-04"
+createdAt: "2026-06-04"
 category: "ubuntu"
 tags: ["ubuntu","gitlab","linux"]
 excerpt: "(-cs。"

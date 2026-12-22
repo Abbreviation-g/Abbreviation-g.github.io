@@ -2,6 +2,7 @@
 id: "csdn-83344183"
 title: "从架构演进的角度聊聊 Spring Cloud 都做了些什么？"
 date: "2018-10-24"
+createdAt: "2018-10-24"
 category: "Spring"
 tags: ["Spring","微服务"]
 excerpt: "Spring Cloud作为一套微服务治理的框架，几乎考虑到了微服务治理的方方面面，之前也写过一些关于Spring Cloud文章，主要偏重各组件的使用，本次分享主要解答这两个问题：Spring Cloud在微服务的架构中都做了哪些事情？Spring Cloud提供的这些功能对微服务的架构提供了怎样的便利？我们先来简单回顾一下，我们以往互联网架构的发展情况：传统架构发展史单体架构单体架构在小微..."

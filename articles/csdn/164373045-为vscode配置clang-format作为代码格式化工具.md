@@ -2,6 +2,7 @@
 id: "csdn-164373045"
 title: "为vscode配置clang-format作为代码格式化工具"
 date: "2026-09-04"
+createdAt: "2026-09-04"
 category: "vscode"
 tags: ["vscode","clang","clang-format"]
 excerpt: "【代码】为vscode配置clang-format作为代码格式化工具。"
