@@ -96,12 +96,19 @@ function renderMarkdown(source) {
   const html = window.marked.parse(String(source), {gfm:true, breaks:false});
   return window.DOMPurify.sanitize(html, {ADD_ATTR:["target","rel","loading"]});
 }
+function highlightMarkdownCode(root) {
+  if (!window.hljs) return;
+  root.querySelectorAll("pre code").forEach(function (block) {
+    window.hljs.highlightElement(block);
+  });
+}
 function openReader(post) {
   activePost = post;
   const source = post.sourceUrl ? '<a class="button outline" href="' + esc(post.sourceUrl) + '" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>' : "";
   const body = post.content.trim() ? '<div class="reader-body">' + renderMarkdown(post.content) + "</div>" : '<div class="reader-note">这篇文章还没有正文，可以使用“编辑这篇文章”补充 Markdown 内容。</div>';
   one("#readerContent").innerHTML = '<div class="reader-meta"><span class="reader-category">' + esc(post.category) + "</span><span>" + dateLabel(post.date) + '</span></div><h2 id="readerTitle">' + esc(post.title) + "</h2>" + (post.excerpt && !post.content.includes(post.excerpt) ? '<div class="reader-excerpt">' + esc(post.excerpt) + "</div>" : "") + body + '<div class="reader-actions">' + source + '<button class="button outline" id="editCurrent" type="button">编辑这篇文章</button></div>';
   one("#readerModal").hidden = false;
+  highlightMarkdownCode(one("#readerContent"));
   one("#readerModal").querySelectorAll(".reader-body pre").forEach(function (pre) {
     const button = document.createElement("button");
     button.type = "button"; button.className = "copy-code"; button.textContent = "复制代码";
