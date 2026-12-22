@@ -80,9 +80,9 @@ function render() {
   one("#categoryStats").innerHTML = groups.slice(1).map(function (groupName) {
     const groupCount = posts.filter(function (post) { return articleGroup(post) === groupName; }).length;
     const items = Array.from(counts.entries()).filter(function (pair) { return posts.some(function (post) { return articleGroup(post) === groupName && post.category === pair[0]; }); }).sort(function (a,b) { return b[1] - a[1]; });
-    return '<li class="category-group-label"><span>' + esc(groupName) + '</span><span>' + groupCount + '</span></li>' + items.map(function (pair) {
+    return '<li class="category-group"><div class="category-group-label"><span>' + esc(groupName) + '</span><span>' + groupCount + '</span></div><ul>' + items.map(function (pair) {
       return '<li><button data-side="' + esc(pair[0]) + '" data-side-group="' + esc(groupName) + '" type="button"><span>' + esc(pair[0]) + "</span><span>" + pair[1] + "</span></button></li>";
-    }).join("");
+    }).join("") + '</ul></li>';
   }).join("");
   one("#categoryStats").querySelectorAll("[data-side]").forEach(function (button) {
     button.addEventListener("click", function () { group = button.dataset.sideGroup; category = button.dataset.side; render(); one("#articles").scrollIntoView({behavior:"smooth"}); });
