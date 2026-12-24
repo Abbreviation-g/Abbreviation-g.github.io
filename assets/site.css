@@ -60,3 +60,12 @@ footer{min-height:58px;display:flex;align-items:center;justify-content:space-bet
   .category-card #categoryStats li button{padding:12px 0;font-size:14px}
 }
  .scan-progress{display:flex;align-items:center;gap:9px;margin-top:8px;color:var(--muted);font-size:10px}.scan-progress progress{width:min(280px,70%);height:7px;accent-color:var(--green-dark)}
+/* 首页介绍与项目说明使用更易读的字号 */
+.intro{font-size:15px}
+.author h2{font-size:18px}
+.author p{font-size:12px}
+.project>b{font-size:16px}
+.project p{font-size:11px}
+.project-tags{font-size:9px}
+.intro{font-size:15px}.author p{font-size:12px}.project p{font-size:11px}
+@media(max-width:520px){.intro{font-size:13px}.author p{font-size:12px}.project p{font-size:11px}}
