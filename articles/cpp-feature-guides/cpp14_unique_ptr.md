@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp14_unique_ptr"
 title: "C++14 特性解析：cpp14_unique_ptr"
 date: "2026-12-03"
-category: "C++"
+category: "C++14"
 tags: ["C++14","cpp14_unique_ptr","C++特性"]
 excerpt: "展示 std::make_unique、数组管理和自定义删除器等 unique_ptr 用法。"
 source: "site"

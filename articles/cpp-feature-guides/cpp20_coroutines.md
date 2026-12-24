@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_coroutines"
 title: "C++20 特性解析：cpp20_coroutines"
 date: "2026-12-03"
-category: "C++"
+category: "C++20"
 tags: ["C++20","cpp20_coroutines","C++特性"]
 excerpt: "使用协程机制及 co_await / co_yield 支持挂起与恢复；该 target 由多个源文件组成。"
 source: "site"

@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_nullptr"
 title: "C++11 特性解析：cpp11_nullptr"
 date: "2026-12-03"
-category: "C++"
+category: "C++11"
 tags: ["C++11","cpp11_nullptr","C++特性"]
 excerpt: "使用 nullptr 表示空指针，避免整数 0 在重载解析中的歧义。"
 source: "site"

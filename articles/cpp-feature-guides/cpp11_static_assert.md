@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_static_assert"
 title: "C++11 特性解析：cpp11_static_assert"
 date: "2026-12-03"
-category: "C++"
+category: "C++11"
 tags: ["C++11","cpp11_static_assert","C++特性"]
 excerpt: "用 static_assert 在编译期检查类型、常量或模板约束。"
 source: "site"

@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_union"
 title: "C++11 特性解析：cpp11_union"
 date: "2026-12-03"
-category: "C++"
+category: "C++11"
 tags: ["C++11","cpp11_union","C++特性"]
 excerpt: "演示放宽后的联合体成员规则，以及含非平凡成员时的生命周期管理。"
 source: "site"

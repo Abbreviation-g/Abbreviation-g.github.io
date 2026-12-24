@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_string_view"
 title: "C++17 特性解析：cpp17_string_view"
 date: "2026-12-03"
-category: "C++"
+category: "C++17"
 tags: ["C++17","cpp17_string_view","C++特性"]
 excerpt: "使用不拥有字符内存的 std::string_view 查看字符串片段。"
 source: "site"

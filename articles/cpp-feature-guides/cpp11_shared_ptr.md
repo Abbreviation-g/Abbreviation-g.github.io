@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_shared_ptr"
 title: "C++11 特性解析：cpp11_shared_ptr"
 date: "2026-12-03"
-category: "C++"
+category: "C++11"
 tags: ["C++11","cpp11_shared_ptr","C++特性"]
 excerpt: "用 std::shared_ptr 通过共享所有权管理动态对象生命周期。"
 source: "site"

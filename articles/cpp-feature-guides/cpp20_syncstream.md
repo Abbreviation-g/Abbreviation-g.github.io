@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_syncstream"
 title: "C++20 特性解析：cpp20_syncstream"
 date: "2026-12-03"
-category: "C++"
+category: "C++20"
 tags: ["C++20","cpp20_syncstream","C++特性"]
 excerpt: "用 std::osyncstream 缓冲并同步多线程输出，减少交错文本。"
 source: "site"

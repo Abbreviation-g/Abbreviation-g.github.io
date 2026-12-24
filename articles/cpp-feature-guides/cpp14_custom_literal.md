@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp14_custom_literal"
 title: "C++14 特性解析：cpp14_custom_literal"
 date: "2026-12-03"
-category: "C++"
+category: "C++14"
 tags: ["C++14","cpp14_custom_literal","C++特性"]
 excerpt: "演示 C++14 对自定义字面量的扩展，包括更灵活的字面量运算符形式。"
 source: "site"

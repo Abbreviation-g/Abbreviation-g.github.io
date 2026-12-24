@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_abbreviated_function_template"
 title: "C++20 特性解析：cpp20_abbreviated_function_template"
 date: "2026-12-03"
-category: "C++"
+category: "C++20"
 tags: ["C++20","cpp20_abbreviated_function_template","C++特性"]
 excerpt: "以 auto 形参简写函数模板，并可把 concept 写在 auto 前作为类型约束；编译器仍会为每组推导类型生成模板特化。"
 source: "site"

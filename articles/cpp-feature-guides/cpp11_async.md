@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_async"
 title: "C++11 特性解析：cpp11_async"
 date: "2026-12-03"
-category: "C++"
+category: "C++11"
 tags: ["C++11","cpp11_async","C++特性"]
 excerpt: "通过 std::async 启动异步任务，并用 std::future 获取结果。"
 source: "site"

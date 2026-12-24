@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_shared_mutex"
 title: "C++17 特性解析：cpp17_shared_mutex"
 date: "2026-12-03"
-category: "C++"
+category: "C++17"
 tags: ["C++17","cpp17_shared_mutex","C++特性"]
 excerpt: "使用 std::shared_mutex 支持多读者共享锁和写者独占锁。"
 source: "site"

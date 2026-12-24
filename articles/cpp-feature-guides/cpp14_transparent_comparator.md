@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp14_transparent_comparator"
 title: "C++14 特性解析：cpp14_transparent_comparator"
 date: "2026-12-03"
-category: "C++"
+category: "C++14"
 tags: ["C++14","cpp14_transparent_comparator","C++特性"]
 excerpt: "使用透明比较器对关联容器进行异构查找，避免为查找键构造临时对象。"
 source: "site"

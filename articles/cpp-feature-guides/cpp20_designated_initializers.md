@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_designated_initializers"
 title: "C++20 特性解析：cpp20_designated_initializers"
 date: "2026-12-03"
-category: "C++"
+category: "C++20"
 tags: ["C++20","cpp20_designated_initializers","C++特性"]
 excerpt: "按成员名称初始化聚合对象，提升含多个字段对象的初始化可读性。"
 source: "site"

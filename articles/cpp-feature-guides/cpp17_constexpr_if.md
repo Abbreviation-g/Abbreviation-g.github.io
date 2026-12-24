@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_constexpr_if"
 title: "C++17 特性解析：cpp17_constexpr_if"
 date: "2026-12-03"
-category: "C++"
+category: "C++17"
 tags: ["C++17","cpp17_constexpr_if","C++特性"]
 excerpt: "用 if constexpr 在编译期选择分支，并丢弃不适用于当前类型的代码。"
 source: "site"

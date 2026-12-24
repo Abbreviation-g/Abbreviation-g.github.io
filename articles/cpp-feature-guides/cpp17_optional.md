@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_optional"
 title: "C++17 特性解析：cpp17_optional"
 date: "2026-12-03"
-category: "C++"
+category: "C++17"
 tags: ["C++17","cpp17_optional","C++特性"]
 excerpt: "用 std::optional<T> 表示可能存在、也可能缺失的一个值。"
 source: "site"

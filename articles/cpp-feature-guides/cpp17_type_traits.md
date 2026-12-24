@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_type_traits"
 title: "C++17 特性解析：cpp17_type_traits"
 date: "2026-12-03"
-category: "C++"
+category: "C++17"
 tags: ["C++17","cpp17_type_traits","C++特性"]
 excerpt: "使用标准类型特征及 _v / _t 辅助模板在编译期查询或变换类型。"
 source: "site"

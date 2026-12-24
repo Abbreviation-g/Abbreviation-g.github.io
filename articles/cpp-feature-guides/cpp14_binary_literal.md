@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp14_binary_literal"
 title: "C++14 特性解析：cpp14_binary_literal"
 date: "2026-12-03"
-category: "C++"
+category: "C++14"
 tags: ["C++14","cpp14_binary_literal","C++特性"]
 excerpt: "使用 0b / 0B 二进制整数字面量，并可用数字分隔符改善可读性。"
 source: "site"

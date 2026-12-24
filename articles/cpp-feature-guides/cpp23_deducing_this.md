@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp23_deducing_this"
 title: "C++23 特性解析：cpp23_deducing_this"
 date: "2026-12-03"
-category: "C++"
+category: "C++23"
 tags: ["C++23","cpp23_deducing_this","C++特性"]
 excerpt: "通过显式对象参数 this Self&& 让成员函数根据调用对象推导类型和值类别，减少 const/&/&& 重载；同一机制也可用于递归 lambda。"
 source: "site"
