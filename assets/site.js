@@ -248,10 +248,14 @@ async function save(event) {
 }
 async function loadArticles() {
   if (location.protocol === "file:" && window.LOCAL_ARTICLES) {
-    posts = Object.keys(window.LOCAL_ARTICLES).map(function (path) {
+    const localFiles = Object.keys(window.LOCAL_ARTICLES);
+    updateScanProgress(0, localFiles.length);
+    posts = localFiles.map(function (path, index) {
+      updateScanProgress(index + 1, localFiles.length);
       return parseArticle(path, window.LOCAL_ARTICLES[path]);
   }).sort(function (a,b) { return (b.createdAt || b.date).localeCompare(a.createdAt || a.date) || a.path.localeCompare(b.path); });
     render();
+    finishScanProgress(posts.length);
     return;
   }
   const indexResponse = await fetch(new URL("articles/index.json", document.baseURI), {cache:"no-store"});
@@ -259,24 +263,39 @@ async function loadArticles() {
   const manifest = await indexResponse.json();
   const files = Array.isArray(manifest.files) ? manifest.files : [];
   if (!files.length) throw new Error("index");
+  updateScanProgress(0, files.length);
   let next = 0;
   const loaded = new Array(files.length), failures = [];
   async function worker() {
     while (next < files.length) {
       const index = next++, path = files[index];
-      if (typeof path !== "string" || !/^articles\/.*\.md$/i.test(path)) { failures.push(String(path || "invalid index entry")); continue; }
+      if (typeof path !== "string" || !/^articles\/.*\.md$/i.test(path)) { failures.push(String(path || "invalid index entry")); updateScanProgress(index + 1, files.length); continue; }
       try {
         const encodedPath = path.split("/").map(encodeURIComponent).join("/");
         const response = await fetch(rawRoot + encodedPath, {cache:"no-store"});
         if (!response.ok) throw new Error("markdown");
         loaded[index] = parseArticle(path, await response.text());
       } catch (error) { failures.push(path); }
+      updateScanProgress(index + 1, files.length);
     }
   }
   await Promise.all(Array.from({length:Math.min(8,files.length)},worker));
   posts = loaded.filter(Boolean).sort(function (a,b) { return b.date.localeCompare(a.date); });
   render();
+  finishScanProgress(posts.length);
   if (failures.length) showToast(failures.length + " 篇 Markdown 暂时无法读取，请刷新重试。");
+}
+function updateScanProgress(done, total) {
+  const wrap = one("#scanProgressWrap"), bar = one("#scanProgress"), label = one("#scanProgressLabel");
+  if (!wrap || !bar || !label) return;
+  wrap.hidden = false; bar.max = Math.max(1, total); bar.value = done;
+  label.textContent = total ? Math.round(done / total * 100) + "%（" + done + "/" + total + "）" : "0%";
+}
+function finishScanProgress(count) {
+  const wrap = one("#scanProgressWrap"), label = one("#scanProgressLabel");
+  if (!wrap || !label) return;
+  label.textContent = "扫描完成 · " + count + " 篇";
+  setTimeout(function () { wrap.hidden = true; }, 1200);
 }
 function showToast(text) {
   const node = one("#toast"); node.textContent = text; node.hidden = false; clearTimeout(toastTimer);

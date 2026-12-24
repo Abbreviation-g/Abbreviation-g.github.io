@@ -59,3 +59,4 @@ footer{min-height:58px;display:flex;align-items:center;justify-content:space-bet
   .article-section .post-title{font-size:18px}
   .category-card #categoryStats li button{padding:12px 0;font-size:14px}
 }
+ .scan-progress{display:flex;align-items:center;gap:9px;margin-top:8px;color:var(--muted);font-size:10px}.scan-progress progress{width:min(280px,70%);height:7px;accent-color:var(--green-dark)}
