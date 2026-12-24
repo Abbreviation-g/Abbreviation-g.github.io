@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_comparison_three_way"
 title: "C++20 特性解析：cpp20_comparison_three_way"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_comparison_three_way","C++特性"]
 excerpt: "使用 <=> 三向比较运算符，并通过默认比较生成相关关系比较。"
 source: "site"

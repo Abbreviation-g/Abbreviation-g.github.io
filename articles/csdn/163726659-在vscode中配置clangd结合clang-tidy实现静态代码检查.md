@@ -3,7 +3,7 @@ id: "csdn-163726659"
 title: "在vscode中配置clangd结合clang-tidy实现静态代码检查"
 date: "2026-08-13"
 createdAt: "2026-08-13"
-category: "vscode"
+category: "VS Code"
 tags: ["vscode","clang","clang-tidy"]
 excerpt: "clangd准备步骤clang-tidy 是 LLVM 官方出品的 C++ 静态代码分析工具‌，基于 Clang 构建，用于自动检测代码中的风格问题、潜在错误和性能隐患，并支持自动修复建议。"
 source: "csdn"

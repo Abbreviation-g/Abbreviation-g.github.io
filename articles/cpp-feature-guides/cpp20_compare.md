@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_compare"
 title: "C++20 特性解析：cpp20_compare"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_compare","C++特性"]
 excerpt: "使用 <compare> 中的比较支持设施和 strong/weak/partial ordering 分类。"
 source: "site"

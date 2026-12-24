@@ -3,7 +3,7 @@ id: "csdn-89643589"
 title: "在MySQL中创建实现自增的序列（Sequence）的教程"
 date: "2019-04-28"
 createdAt: "2019-04-28"
-category: "mysql"
+category: "数据库"
 tags: ["mysql"]
 excerpt: "转载自https://www.cnblogs.com/zh1989/p/5341163.html这篇文章主要介绍了在MySQL中创建实现自增的序列（Sequence）的教程,分别列举了两个实例并简单讨论了一些限制因素,需要的朋友可以参考下项目应用中，曾有以下一个场景：接口中要求发送一个int类型的流水号，由于多线程模式，如果用时间戳，可能会有重复的情况(当然概率很小)。所以想到了利用一..."
 source: "csdn"

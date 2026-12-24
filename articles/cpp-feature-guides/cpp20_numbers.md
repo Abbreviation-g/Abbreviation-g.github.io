@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_numbers"
 title: "C++20 特性解析：cpp20_numbers"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_numbers","C++特性"]
 excerpt: "使用 <numbers> 中的标准数学常量，例如圆周率和自然对数底。"
 source: "site"

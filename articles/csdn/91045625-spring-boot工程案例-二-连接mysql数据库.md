@@ -3,7 +3,7 @@ id: "csdn-91045625"
 title: "Spring Boot工程案例(二) - 连接Mysql数据库"
 date: "2019-06-06"
 createdAt: "2019-06-06"
-category: "Spring Boot"
+category: "Spring"
 tags: ["Spring Boot"]
 excerpt: "首先，在pom.xml中添加对mysql mybatis的依赖<!-- mybatis --><dependency> <groupId>org.mybatis.spring.boot</groupId> <artifactId>mybatis-spring-boot-starter</artifactId> &..."
 source: "csdn"

@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_format"
 title: "C++20 特性解析：cpp20_format"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_format","C++特性"]
 excerpt: "使用 std::format 按格式字符串生成类型安全的文本。"
 source: "site"

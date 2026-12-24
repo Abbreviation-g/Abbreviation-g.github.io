@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_aggregate"
 title: "C++17 特性解析：cpp17_aggregate"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_aggregate","C++特性"]
 excerpt: "展示含基类的聚合类型如何进行聚合初始化。"
 source: "site"

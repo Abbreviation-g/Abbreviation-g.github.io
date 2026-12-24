@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_attributes"
 title: "C++17 特性解析：cpp17_attributes"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_attributes","C++特性"]
 excerpt: "使用 [[nodiscard]]、[[maybe_unused]]、[[fallthrough]] 等标准属性提示编译器。"
 source: "site"

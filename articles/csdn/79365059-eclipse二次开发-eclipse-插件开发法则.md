@@ -3,7 +3,7 @@ id: "csdn-79365059"
 title: "Eclipse二次开发：Eclipse 插件开发法则"
 date: "2018-02-24"
 createdAt: "2018-02-24"
-category: "Eclipse插件"
+category: "Eclipse"
 tags: ["Eclipse插件"]
 excerpt: "扩展者 贡献法则( Contribution Rule )：一切皆是贡献。 遵循法则( Conformance Rule)：插件必须遵循预期的接口。 共享法则( Sharing Rule)：增加，不要取代。 有样学样法则( Monkey see/Monkey Do Rule)：遇到问题时，首先复制类似插件的结构。 相关性法则( Relevance Rule)：只有在操..."
 source: "csdn"

@@ -3,7 +3,7 @@ id: "csdn-162877508"
 title: "vscode接入deepseek"
 date: "2026-07-14"
 createdAt: "2026-07-14"
-category: "vscode"
+category: "VS Code"
 tags: ["vscode","deepseek"]
 excerpt: "参考链接。"
 source: "csdn"

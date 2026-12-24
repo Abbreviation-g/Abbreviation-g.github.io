@@ -3,7 +3,7 @@ id: "csdn-161722945"
 title: "container登录失败解决方法。http: server gave HTTP response to HTTPS client"
 date: "2026-06-05"
 createdAt: "2026-06-05"
-category: "http"
+category: "Web"
 tags: ["http","https","数据库"]
 excerpt: "错误信息表明服务器使用的是HTTPS协议（即端口443或其它HTTPS默认端口之外的端口，如这里的8858），但是客户端尝试使用HTTP协议（即端口80）进行连接。这通常是因为配置错误或者URL格式不正确。修改/etc/containerd/config.toml，在。然后再重启containerd。"
 source: "csdn"

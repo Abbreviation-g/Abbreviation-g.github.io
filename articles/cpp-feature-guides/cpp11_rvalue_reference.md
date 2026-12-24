@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_rvalue_reference"
 title: "C++11 特性解析：cpp11_rvalue_reference"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_rvalue_reference","C++特性"]
 excerpt: "区分左值与右值，并通过右值引用编写可接收临时对象的接口。"
 source: "site"

@@ -3,7 +3,7 @@ id: "csdn-161226662"
 title: "使用pyinstaller将python程序打包成可执行程序"
 date: "2026-05-19"
 createdAt: "2026-05-19"
-category: "python"
+category: "Python"
 tags: ["python","开发语言"]
 excerpt: "当pip不在环境变量中时，也可以使用(-U 指的是升级到最新版 --user指的是撞到当前用户目录下，可根据需求使用这两个参数)"
 source: "csdn"

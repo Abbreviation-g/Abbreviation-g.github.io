@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_constexpr"
 title: "C++11 特性解析：cpp11_constexpr"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_constexpr","C++特性"]
 excerpt: "用 constexpr 将满足条件的表达式或函数调用放到编译期求值。"
 source: "site"

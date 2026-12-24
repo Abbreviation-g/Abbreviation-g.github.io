@@ -3,7 +3,7 @@ id: "csdn-162545860"
 title: "Eclipse LSP4E 配置 JavaScript / TypeScript 支持"
 date: "2026-07-03"
 createdAt: "2026-07-03"
-category: "javascript"
+category: "Web"
 tags: ["javascript","eclipse","typescript","lsp","lsp4e"]
 excerpt: "本文记录如何在 Eclipse 中使用 LSP4E 配置 `*.js` 和 `*.ts` 文件的语言服务能力。配置完成后，使用 Generic Editor 打开 JS/TS 文件时，可以获得补全、诊断、Hover、跳转定义、Outline、格式化等 LSP 功能。"
 source: "csdn"

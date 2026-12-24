@@ -3,7 +3,7 @@ id: "csdn-161678737"
 title: "在ubuntu上安装harbor"
 date: "2026-06-04"
 createdAt: "2026-06-04"
-category: "ubuntu"
+category: "Linux/系统"
 tags: ["ubuntu","linux","运维"]
 excerpt: "【代码】在ubuntu上安装harbor。"
 source: "csdn"

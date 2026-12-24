@@ -3,7 +3,7 @@ id: "csdn-150210580"
 title: "解决fatal: Could not read from remote repository."
 date: "2025-08-11"
 createdAt: "2025-08-11"
-category: "git"
+category: "Git"
 tags: ["git"]
 excerpt: "如果你愿意贴出你用的 clone 命令和 SSH 测试结果，我可以更精确地帮你定位问题。或者我可以帮你生成一个 .ssh/config 文件来自动配置 GitLab 的访问。登录 GitLab → 点击右上头像 → Settings → SSH Keys 粘贴 ~/.ssh/id_ed25519.pub 的内容进去。这个错误通常说明你使用的是 Git（SSH）协议，但没有正确配置 SSH 访问权限。你可以在 GitLab 项目页面点击 “Clone” → “SSH” 来复制正确地址。"
 source: "csdn"

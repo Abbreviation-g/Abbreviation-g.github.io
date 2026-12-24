@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_span"
 title: "C++20 特性解析：cpp20_span"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_span","C++特性"]
 excerpt: "用 std::span 将连续内存表示为非拥有视图，传递数组区间而无需复制。"
 source: "site"

@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_mysql"
 title: "C++11 特性解析：cpp11_mysql"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_mysql","C++特性"]
 excerpt: "cpp11_mysql 特性示例与关键代码。"
 source: "site"

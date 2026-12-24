@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_parallel_algorithms"
 title: "C++17 特性解析：cpp17_parallel_algorithms"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_parallel_algorithms","C++特性"]
 excerpt: "使用执行策略调用标准算法，比较顺序、并行或向量化执行方式。"
 source: "site"

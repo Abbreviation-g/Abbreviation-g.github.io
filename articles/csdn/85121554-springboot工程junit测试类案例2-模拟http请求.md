@@ -3,7 +3,7 @@ id: "csdn-85121554"
 title: "SpringBoot工程Junit测试类案例2 - 模拟http请求"
 date: "2018-12-20"
 createdAt: "2018-12-20"
-category: "SpringBoot"
+category: "Spring"
 tags: ["SpringBoot"]
 excerpt: "import java.util.HashMap;import java.util.Map;import org.junit.Before;import org.junit.Test;import org.junit.runner.RunWith;import org.springframework.beans.factory.annotation.Autowired;import..."
 source: "csdn"

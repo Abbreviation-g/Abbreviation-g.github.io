@@ -3,7 +3,7 @@ id: "csdn-162427438"
 title: "使用源码方式安装ttnn-visiualizer，并使用tt-transformers生成report，再导入到tt-visiualizer"
 date: "2026-06-29"
 createdAt: "2026-06-29"
-category: "tenstorrent"
+category: "Tenstorrent"
 tags: ["tenstorrent"]
 excerpt: "参考链接。"
 source: "csdn"

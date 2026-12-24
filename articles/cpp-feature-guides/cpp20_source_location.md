@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_source_location"
 title: "C++20 特性解析：cpp20_source_location"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_source_location","C++特性"]
 excerpt: "通过 std::source_location 获取调用点的文件名、行号和函数信息。"
 source: "site"

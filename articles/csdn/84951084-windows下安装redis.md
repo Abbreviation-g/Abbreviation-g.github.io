@@ -3,7 +3,7 @@ id: "csdn-84951084"
 title: "Windows下安装Redis"
 date: "2018-12-11"
 createdAt: "2018-12-11"
-category: "Redis"
+category: "数据库"
 tags: ["Redis"]
 excerpt: "一、Redis简单介绍： Redis是一个Key-value的数据结构存储系统，可以以数据库的形式，缓存系统，消息处理器使用，它支持的存储value类型很多，例如，string、list(链表)、set(集合)、zset(sorted set--有序集合)、hash(哈希类型)等。 二、Windows下安装Redis: 这里本人使用的是3.2版本的Redis,此..."
 source: "csdn"

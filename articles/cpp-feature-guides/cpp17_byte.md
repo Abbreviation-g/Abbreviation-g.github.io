@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_byte"
 title: "C++17 特性解析：cpp17_byte"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_byte","C++特性"]
 excerpt: "使用语义上表示字节的 std::byte，避免把原始字节与普通整数混用。"
 source: "site"

@@ -3,7 +3,7 @@ id: "csdn-98186099"
 title: "Mysql-Cannot add foreign key constraint"
 date: "2019-08-02"
 createdAt: "2019-08-02"
-category: "MySql"
+category: "数据库"
 tags: ["MySql"]
 excerpt: "首先创建学生表t_studentCREATE TABLE `t_student` ( `id` int(12) unsigned NOT NULL AUTO_INCREMENT, `c_name` varchar(12) DEFAULT NULL, `c_class_id` int(12) DEFAULT NULL, PRIMARY KEY (`id`)) ENGINE=I..."
 source: "csdn"

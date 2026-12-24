@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp14_shared_lock"
 title: "C++14 特性解析：cpp14_shared_lock"
 date: "2026-12-03"
-category: "C++14"
+category: "C++"
 tags: ["C++14","cpp14_shared_lock","C++特性"]
 excerpt: "用共享/独占锁演示读写并发；target 使用 C++20 std::format。"
 source: "site"

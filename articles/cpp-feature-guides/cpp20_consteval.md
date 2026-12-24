@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_consteval"
 title: "C++20 特性解析：cpp20_consteval"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_consteval","C++特性"]
 excerpt: "用 consteval 声明立即函数，要求调用在编译期完成求值。"
 source: "site"

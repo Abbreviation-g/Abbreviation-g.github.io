@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_constraint"
 title: "C++20 特性解析：cpp20_constraint"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_constraint","C++特性"]
 excerpt: "用 requires 子句和 requires-expression 将模板参数的类型要求写进声明，使无效调用在约束检查阶段被排除。"
 source: "site"

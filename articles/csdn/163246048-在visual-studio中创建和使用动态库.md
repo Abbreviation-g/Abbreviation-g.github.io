@@ -3,7 +3,7 @@ id: "csdn-163246048"
 title: "在visual studio中创建和使用动态库"
 date: "2026-07-27"
 createdAt: "2026-07-27"
-category: "visual studio"
+category: "Visual Studio"
 tags: ["visual studio","动态库","cpp"]
 excerpt: "打开visual studio，在搜索框中输入动态库点击下一步，输入项目名称，点击确定，这里我输入的动态库名称是。"
 source: "csdn"

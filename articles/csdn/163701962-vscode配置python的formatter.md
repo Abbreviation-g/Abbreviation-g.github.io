@@ -3,7 +3,7 @@ id: "csdn-163701962"
 title: "vscode配置python的formatter"
 date: "2026-08-12"
 createdAt: "2026-08-12"
-category: "vscode"
+category: "VS Code"
 tags: ["vscode","python"]
 excerpt: "【代码】vscode配置python的formatter。"
 source: "csdn"

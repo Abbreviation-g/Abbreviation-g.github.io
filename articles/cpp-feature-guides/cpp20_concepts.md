@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_concepts"
 title: "C++20 特性解析：cpp20_concepts"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_concepts","C++特性"]
 excerpt: "用 concept 描述模板参数要求，并让约束参与重载选择和错误诊断。"
 source: "site"

@@ -3,7 +3,7 @@ id: "csdn-161836083"
 title: "jenkins报错解决 java.net.UnknownHostException: updates.jenkins.io"
 date: "2026-06-09"
 createdAt: "2026-06-09"
-category: "jenkins"
+category: "Jenkins"
 tags: ["jenkins"]
 excerpt: "解决方法，修改hosts。"
 source: "csdn"

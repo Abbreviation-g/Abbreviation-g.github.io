@@ -3,7 +3,7 @@ id: "csdn-163070780"
 title: "docker pull 拉取镜像失败，subuid 和 subgid 里没有你的用户"
 date: "2026-07-21"
 createdAt: "2026-07-21"
-category: "docker"
+category: "Linux/系统"
 tags: ["docker","容器"]
 excerpt: "docker pull 拉取镜像失败报错主要内容是。"
 source: "csdn"

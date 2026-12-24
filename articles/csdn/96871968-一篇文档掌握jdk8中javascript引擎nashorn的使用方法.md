@@ -3,7 +3,7 @@ id: "csdn-96871968"
 title: "一篇文档掌握Jdk8中Javascript引擎Nashorn的使用方法"
 date: "2019-07-22"
 createdAt: "2019-07-22"
-category: "javascript"
+category: "Web"
 tags: ["javascript"]
 excerpt: "翻译和编译自： http://docs.oracle.com/javase/8/docs/technotes/guides/scripting/nashorn/toc.html用Notepad++新建一js文件。F6执行命令为：npp_savecmd.exe /c jjs.exe -fx \"$(FULL_CURRENT_PATH)\"代码内容例如以下：//查看包..."
 source: "csdn"

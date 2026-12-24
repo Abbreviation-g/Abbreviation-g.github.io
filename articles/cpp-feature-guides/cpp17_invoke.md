@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_invoke"
 title: "C++17 特性解析：cpp17_invoke"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_invoke","C++特性"]
 excerpt: "用统一的 std::invoke 调用函数、函数对象、成员函数或成员指针。"
 source: "site"

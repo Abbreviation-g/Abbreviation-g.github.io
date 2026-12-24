@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_bit"
 title: "C++20 特性解析：cpp20_bit"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_bit","C++特性"]
 excerpt: "使用 <bit> 提供的字节序、位表示转换、2 的幂判断/取整、位宽和旋转等通用位操作。"
 source: "site"

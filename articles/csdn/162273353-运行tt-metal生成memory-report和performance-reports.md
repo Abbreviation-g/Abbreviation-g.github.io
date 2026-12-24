@@ -3,7 +3,7 @@ id: "csdn-162273353"
 title: "运行tt-metal生成memory report和Performance reports"
 date: "2026-06-24"
 createdAt: "2026-06-24"
-category: "tenstorrent"
+category: "Tenstorrent"
 tags: ["tenstorrent"]
 excerpt: "参考文档参考文档。"
 source: "csdn"

@@ -3,7 +3,7 @@ id: "csdn-83989919"
 title: "springboot使用hibernate validator校验"
 date: "2018-11-12"
 createdAt: "2018-11-12"
-category: "SpringBoot"
+category: "Spring"
 tags: ["SpringBoot"]
 excerpt: "目录一、参数校验 二、hibernate validator校验demo 三、hibernate的校验模式 1、普通模式（默认是这个模式） 2、快速失败返回模式 四、hibernate的两种校验 1、请求参数校验 2、GET参数校验(@RequestParam参数校验) 3、model校验 4、对象级联校验 5、分组校验 五、自定义验证器 六、常见的注..."
 source: "csdn"

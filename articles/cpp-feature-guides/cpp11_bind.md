@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_bind"
 title: "C++11 特性解析：cpp11_bind"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_bind","C++特性"]
 excerpt: "使用 std::function、std::bind 和占位符封装或绑定可调用对象。"
 source: "site"

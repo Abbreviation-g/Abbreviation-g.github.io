@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_for_range"
 title: "C++11 特性解析：cpp11_for_range"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_for_range","C++特性"]
 excerpt: "用范围 for 直接遍历容器或其他可迭代对象。"
 source: "site"

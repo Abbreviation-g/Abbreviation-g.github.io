@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_u8_0x_literal"
 title: "C++17 特性解析：cpp17_u8_0x_literal"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_u8_0x_literal","C++特性"]
 excerpt: "演示 UTF-8 字符串字面量和十六进制浮点数字面量。"
 source: "site"

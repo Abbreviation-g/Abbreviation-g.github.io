@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_template"
 title: "C++11 特性解析：cpp11_template"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_template","C++特性"]
 excerpt: "通过容器遍历等示例介绍泛型模板写法及模板语法改进。"
 source: "site"

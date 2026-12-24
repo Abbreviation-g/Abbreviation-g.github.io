@@ -3,7 +3,7 @@ id: "csdn-162896694"
 title: "非管理员权限以免安装的方式使用everything"
 date: "2026-07-15"
 createdAt: "2026-07-15"
-category: "everything"
+category: "Windows工具"
 tags: ["everything"]
 excerpt: "本方法适用于没有管理员权限的情况下安装和使用everything"
 source: "csdn"

@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_jthread"
 title: "C++20 特性解析：cpp20_jthread"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_jthread","C++特性"]
 excerpt: "使用 std::jthread 自动管理线程汇合，并演示协作式停止请求。"
 source: "site"

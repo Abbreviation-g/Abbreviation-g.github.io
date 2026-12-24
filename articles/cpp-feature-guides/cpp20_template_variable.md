@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp20_template_variable"
 title: "C++20 特性解析：cpp20_template_variable"
 date: "2026-12-03"
-category: "C++20"
+category: "C++"
 tags: ["C++20","cpp20_template_variable","C++特性"]
 excerpt: "演示 C++20 非类型模板参数扩展，包括浮点值和满足 structural type 规则的类类型对象。"
 source: "site"

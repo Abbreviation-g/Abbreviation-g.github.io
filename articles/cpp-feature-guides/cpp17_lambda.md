@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_lambda"
 title: "C++17 特性解析：cpp17_lambda"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_lambda","C++特性"]
 excerpt: "展示 C++17 lambda 的扩展用法，包括 *this 捕获等。"
 source: "site"

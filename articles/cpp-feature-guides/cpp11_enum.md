@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_enum"
 title: "C++11 特性解析：cpp11_enum"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_enum","C++特性"]
 excerpt: "使用 enum class 定义作用域受限、不会隐式转换为整数的枚举。"
 source: "site"

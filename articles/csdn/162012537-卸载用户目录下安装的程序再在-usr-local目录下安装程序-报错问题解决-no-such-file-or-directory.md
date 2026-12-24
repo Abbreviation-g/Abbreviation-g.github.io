@@ -3,7 +3,7 @@ id: "csdn-162012537"
 title: "卸载用户目录下安装的程序再在/usr/local目录下安装程序，报错问题解决。No such file or directory"
 date: "2026-06-15"
 createdAt: "2026-06-15"
-category: "linux"
+category: "Linux/系统"
 tags: ["linux"]
 excerpt: "我使用root用户在/usr/local/bin/目录下安装好了，也能通过绝对路径运行，但我不使用绝对路径运行时，就会报错，报错内容是报错内容这是 bash 命令哈希缓存导致的问题。bash 会记住之前执行过的命令路径，旧的缓存指向（已不存在），而新安装路径是 /usr/local/bin/。hash -r或者直接重新哈希stc-smi之后再运行就会自动找到。"
 source: "csdn"

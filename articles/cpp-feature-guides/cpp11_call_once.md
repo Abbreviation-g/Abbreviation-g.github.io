@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_call_once"
 title: "C++11 特性解析：cpp11_call_once"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_call_once","C++特性"]
 excerpt: "用 std::call_once 和 std::once_flag 保证初始化逻辑只执行一次。"
 source: "site"

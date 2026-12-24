@@ -3,7 +3,7 @@ id: "csdn-160025713"
 title: "在ubuntu上安装docker和docker compose"
 date: "2026-04-10"
 createdAt: "2026-04-10"
-category: "ubuntu"
+category: "Linux/系统"
 tags: ["ubuntu","docker","eureka"]
 excerpt: "默认情况下，Docker 需要 sudo 权限。Docker Compose 是一个用于定义和运行多容器 Docker 应用程序的工具。如果看到Hello from Docker!，说明 Docker 已成功安装并运行。如果在运行docker run hello-world时出现。（可选）以非 root 用户身份运行 Docker。然后，注销并重新登录以应用更改。那么执行如下命令即可解决，参考。"
 source: "csdn"

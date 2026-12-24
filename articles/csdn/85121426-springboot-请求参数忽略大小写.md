@@ -3,7 +3,7 @@ id: "csdn-85121426"
 title: "SpringBoot 请求参数忽略大小写"
 date: "2018-12-20"
 createdAt: "2018-12-20"
-category: "SpringBoot"
+category: "Spring"
 tags: ["SpringBoot"]
 excerpt: "import java.io.IOException;import java.util.Collections;import java.util.Enumeration;import java.util.Map;import javax.servlet.FilterChain;import javax.servlet.ServletException;import javax.se..."
 source: "csdn"

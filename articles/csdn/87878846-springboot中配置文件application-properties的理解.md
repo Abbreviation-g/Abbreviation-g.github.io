@@ -3,7 +3,7 @@ id: "csdn-87878846"
 title: "springboot中配置文件application.properties的理解"
 date: "2019-02-22"
 createdAt: "2019-02-22"
-category: "Spring Boot"
+category: "Spring"
 tags: ["Spring Boot"]
 excerpt: "转载自 https://www.cnblogs.com/shamo89/p/8178109.html springboot中配置文件application.properties的理解前言Spring Boot使用“习惯优于配置”（项目中存在大量的配置，此外还内置了一个习惯性的配置，让你无需手动进行配置）的理念让你的项目快速运行起来。所以，我们要想把Spring Boot玩的溜，就要..."
 source: "csdn"

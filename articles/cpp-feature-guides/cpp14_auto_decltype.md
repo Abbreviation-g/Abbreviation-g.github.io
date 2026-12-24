@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp14_auto_decltype"
 title: "C++14 特性解析：cpp14_auto_decltype"
 date: "2026-12-03"
-category: "C++14"
+category: "C++"
 tags: ["C++14","cpp14_auto_decltype","C++特性"]
 excerpt: "展示函数返回类型推导，以及 decltype(auto) 对表达式类型和值类别的保留。"
 source: "site"

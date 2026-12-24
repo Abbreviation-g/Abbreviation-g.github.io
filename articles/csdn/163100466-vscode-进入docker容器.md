@@ -3,7 +3,7 @@ id: "csdn-163100466"
 title: "vscode 进入docker容器"
 date: "2026-07-22"
 createdAt: "2026-07-22"
-category: "vscode"
+category: "VS Code"
 tags: ["vscode","docker"]
 excerpt: "因为我是在windows是安装的vscode，而docker安装在ubuntu上，因此要先使用vscode使用ssh打开远程，再在远程vscode上进入docker容器。"
 source: "csdn"

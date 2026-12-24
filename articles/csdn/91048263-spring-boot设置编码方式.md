@@ -3,7 +3,7 @@ id: "csdn-91048263"
 title: "Spring Boot设置编码方式"
 date: "2019-06-10"
 createdAt: "2019-06-10"
-category: "Spring Boot"
+category: "Spring"
 tags: ["Spring Boot"]
 excerpt: "1，修改application.ymlspring: application: name: administrative-division-crawler http: encoding: charset: UTF-8 enabled: true force: true2，增加Config配置类..."
 source: "csdn"

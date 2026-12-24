@@ -3,7 +3,7 @@ id: "csdn-161836121"
 title: "使用jenkins pipeline将项目打包运行在k8s上报错kubectl: Permission denied"
 date: "2026-06-09"
 createdAt: "2026-06-09"
-category: "jenkins"
+category: "Jenkins"
 tags: ["jenkins","kubernetes","java"]
 excerpt: "使用这个jenkinsfile，在jenkins运行job时，执行到deploy to dev时，报错了，报错内容为/var/jenkins_home/workspace/k8s-cicd-demo@tmp/durable-c9f7af87/script.sh.copy: 6: kubectl: Permission denied。"
 source: "csdn"

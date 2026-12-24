@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_quick_init"
 title: "C++11 特性解析：cpp11_quick_init"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_quick_init","C++特性"]
 excerpt: "在类成员声明处提供默认初始化值，减少构造函数重复赋值。"
 source: "site"

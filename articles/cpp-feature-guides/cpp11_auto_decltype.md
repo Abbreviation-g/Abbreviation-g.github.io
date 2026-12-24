@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp11_auto_decltype"
 title: "C++11 特性解析：cpp11_auto_decltype"
 date: "2026-12-03"
-category: "C++11"
+category: "C++"
 tags: ["C++11","cpp11_auto_decltype","C++特性"]
 excerpt: "用 auto 推导变量类型、用 decltype 查询表达式类型。"
 source: "site"

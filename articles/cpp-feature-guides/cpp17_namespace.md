@@ -2,7 +2,7 @@
 id: "cpp-feature-cpp17_namespace"
 title: "C++17 特性解析：cpp17_namespace"
 date: "2026-12-03"
-category: "C++17"
+category: "C++"
 tags: ["C++17","cpp17_namespace","C++特性"]
 excerpt: "使用 namespace A::B 语法简洁地定义嵌套命名空间。"
 source: "site"

@@ -3,7 +3,7 @@ id: "csdn-160136716"
 title: "ubuntu使用apt安装nfs"
 date: "2026-04-14"
 createdAt: "2026-04-14"
-category: "ubuntu"
+category: "Linux/系统"
 tags: ["ubuntu","linux","服务器"]
 excerpt: "【代码】ubuntu使用apt安装nfs。"
 source: "csdn"
