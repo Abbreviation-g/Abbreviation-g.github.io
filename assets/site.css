@@ -73,3 +73,10 @@ footer{min-height:58px;display:flex;align-items:center;justify-content:space-bet
 .hero{min-height:192px}
 .hero h1{font-size:clamp(28px,4vw,48px)}
 @media(max-width:520px){.hero h1{font-size:clamp(28px,8vw,38px)}}
+/* 进一步压缩首屏区域，避免统计栏的最小高度撑开 hero */
+.hero{min-height:170px;padding:24px 42px;gap:24px}
+.hero h1{margin:10px 0 8px;font-size:clamp(24px,3.2vw,38px)}
+.hero-stats{min-height:0;padding-left:20px}
+.hero-stats>p{margin:8px 0 14px;font-size:15px}
+.hero-links{margin-top:14px}
+@media(max-width:700px){.hero{padding:28px 30px}.hero h1{font-size:clamp(24px,7vw,32px)}.hero-stats{padding:14px 0 0}}
