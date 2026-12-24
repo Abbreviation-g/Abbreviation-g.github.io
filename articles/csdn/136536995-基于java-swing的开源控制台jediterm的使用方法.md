@@ -3,7 +3,7 @@ id: "csdn-136536995"
 title: "基于java swing的开源控制台jediterm的使用方法"
 date: "2024-03-07"
 createdAt: "2024-03-07"
-category: "java"
+category: "Java"
 tags: ["java","swing","gui","terminal","jediterm","maven"]
 excerpt: "主页：github.com/JetBrains/jediterm该项目的主要目的是提供一个可以轻松嵌入的纯 Java 终端小部件 添加到 IDE 中。它支持 Mac OSX、Linux 和 Windows 上的 SSH 连接和本地 PTY 的终端会话。该库由 JetBrains IDE 使用，如 PyCharm、IDEA、PhpStorm、WebStorm、AppCode、CLion 和 Rider。"
 source: "csdn"

@@ -3,7 +3,7 @@ id: "csdn-144450091"
 title: "eclipse rcp-创建rcp-创建target"
 date: "2024-12-13"
 createdAt: "2024-12-13"
-category: "eclipse"
+category: "Eclipse"
 tags: ["eclipse","java","ide"]
 excerpt: "1.创建一个target文件，将其命名为mine-rcp.target。eclipse-platform的update site为。2.1 点击add按钮，选中software site。复制该software repository的url。选择一个合适的eclipse作为基础版本。2.2 选择一个software site。回到eclipse，点击add按钮。选择一个版本，例如我选择。2. 编辑target。2.3 使用该url。"
 source: "csdn"

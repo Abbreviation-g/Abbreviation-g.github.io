@@ -3,7 +3,7 @@ id: "csdn-144769695"
 title: "CyclicBarrier应用举例"
 date: "2024-12-27"
 createdAt: "2024-12-27"
-category: "java"
+category: "Java"
 tags: ["java","开发语言"]
 excerpt: "CyclicBarrier是juc下一个多线程锁，下面是jdk对它的定义翻译过来就是一种同步辅助工具，允许一组线程都等待彼此到达一个共同的屏障点。CyclicBarriers在涉及固定大小的线程组的程序中很有用，这些线程组必须偶尔相互等待。该屏障被称为循环屏障，因为它可以在等待线程释放后重新使用。可以简单地理解为客满发车，再客满再发车，一个加法计数锁。"
 source: "csdn"

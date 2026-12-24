@@ -3,7 +3,7 @@ id: "csdn-115559536"
 title: "eclipse二次开发，整合cef浏览器"
 date: "2021-04-09"
 createdAt: "2021-04-09"
-category: "eclipse"
+category: "Eclipse"
 tags: ["eclipse","cef"]
 excerpt: "打开github chromiumembedded /java-cef 下载java/org/cef文件夹下所有文件打开 jcefbuild /jcefbuild 下载2019年release的win64.zip新建一个plugin工程，将 gluegen-rt-natives-windows-amd64.jargluegen-rt.jarjcef-tests.jarjcef.jarjogl-all-natives-windows-amd64.jarjogl-all.jar."
 source: "csdn"

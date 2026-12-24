@@ -3,7 +3,7 @@ id: "csdn-111193900"
 title: "eclipse-ole 以外部程序在eclipse内打开编辑器的功能"
 date: "2020-12-15"
 createdAt: "2020-12-15"
-category: "eclipse"
+category: "Eclipse"
 tags: ["eclipse"]
 excerpt: "关键代码在org.eclipse.ui.internal.editorsupport.win32.OleEditor，先创建OleFrame对象 @Override public void createPartControl(Composite parent) { // Create a frame. clientFrame = new OleFrame(parent, SWT.CLIP_CHILDREN); clientFrame.set"
 source: "csdn"

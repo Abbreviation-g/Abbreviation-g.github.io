@@ -3,7 +3,7 @@ id: "csdn-162493571"
 title: "在eclipse上使用cdt-clangd插件"
 date: "2026-07-01"
 createdAt: "2026-07-01"
-category: "eclipse"
+category: "Eclipse"
 tags: ["eclipse","java","ide"]
 excerpt: "如下图所示，vector类的代码提示是正常可用的，其它代码也没有出现解析错误，代码高亮也是正常的。cdt/lsp文件夹下的org.eclipse.cdt.lsp.clangd org.eclipse.cdt.lsp.core org.eclipse.cdt.lsp.ui三个插件工程是我们所需要的。配置该Launch Configuration的环境变量，增加CPLUS_INCLUDE_PATH变量，变量值为c++的头文件搜索路径，多个路径以分号分隔，clangd需要从环境变量中搜索头文件。"
 source: "csdn"
