@@ -80,3 +80,10 @@ footer{min-height:58px;display:flex;align-items:center;justify-content:space-bet
 .hero-stats>p{margin:8px 0 14px;font-size:15px}
 .hero-links{margin-top:14px}
 @media(max-width:700px){.hero{padding:28px 30px}.hero h1{font-size:clamp(24px,7vw,32px)}.hero-stats{padding:14px 0 0}}
+/* 收紧 hero 与文章列表之间的垂直节奏 */
+.hero{min-height:132px;padding:18px 34px;border-radius:14px}
+.hero h1{margin:6px 0;font-size:clamp(22px,2.8vw,32px)}
+.hero-stats>p{margin:5px 0 9px;font-size:14px}
+.content-layout{padding-top:30px}
+.section-heading{margin-bottom:12px}
+@media(max-width:700px){.hero{padding:22px 24px}.content-layout{padding-top:28px}.section-heading{margin-bottom:12px}}
